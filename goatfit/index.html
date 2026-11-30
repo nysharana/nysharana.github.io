@@ -3304,7 +3304,7 @@ html{scrollbar-gutter:stable}
 
   /* ================= today's specials: two plates with parallax ================= */
   const feats = $('#feats');
-  [[REAL[0],-0.1],[REAL[1],0.08]].forEach(([i,sp]) => {
+  [[REAL[2],-0.1],[REAL[3],0.08]].forEach(([i,sp]) => {
     const w = WORK[i], wrap = document.createElement('div'); wrap.className = 'fwrap';
     wrap.innerHTML = `<button class="feat pinned" type="button" aria-haspopup="dialog">${pic(w)}<span class="capn"><span class="nm"></span><span class="ld" aria-hidden="true"></span><span class="ck"></span></span><span class="ds"></span></button>`;
     const b = wrap.querySelector('.feat'); b.dataset.speed = sp; b.dataset.i = i; b.dataset.r = sp > 0 ? 1.4 : -1.6;
