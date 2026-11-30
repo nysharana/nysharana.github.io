@@ -3903,12 +3903,18 @@ html{scrollbar-gutter:stable}
     ["Posters", "King 18", "posters-03-virat-kohli", 0, "Posters"],
     ["Posters", "Abhinaya", "posters-04-abhinaya-dance", 0, "Posters"],
     ["Posters", "Koi", "posters-05-koi-fish", 0, "Posters"],
+    ["Mumbai Local", "The deck", "mumbai-local-01-deck", 1, "Mumbai Local"],
+    ["Mumbai Local", "In the box", "mumbai-local-02-box", 1, "Mumbai Local"],
+    ["Mumbai Local", "Line map puzzle", "mumbai-local-03-map", 0, "Mumbai Local"],
+    ["Mumbai Local", "CSMT", "mumbai-local-04-csmt", 0, "Mumbai Local"],
+    ["Mumbai Local", "Kurla", "mumbai-local-05-kurla", 0, "Mumbai Local"],
     ["Punch needle", "Work in progress", "photography-16-punch-needle-wip", 0, "Punch needle"]
   ];
   const PG_NOTE = {
     All:'Ideas soaking up flavour. Nothing here was assigned.',
     Photography:'I love framing things, and finding type in the wild: signs, plaques, painted letters. And the odd sunset.',
     Posters:'Where I play with effects: halftones, blur, colour pushed a little too far, type that breaks the grid.',
+    'Mumbai Local':'A card deck for the train I grew up on. One station per card.',
     'Punch needle':'Slow work for a fast brain. One loop at a time.'
   };
   const pgSrc = (f, big) => '../img/pg/' + (big ? '' : 't/') + f + '.jpg';
@@ -3973,7 +3979,7 @@ html{scrollbar-gutter:stable}
 
   /* ---------- inside the fridge (3D) ---------- */
   const fz = $('#fz'), cam = $('#fzCam'), FW = 880, FH = 640, FD = 560;
-  const SHELF = {Photography:-FH/2 + FH*.27, 'Photography 2':-FH/2 + FH*.52, Posters:-FH/2 + FH*.77, 'Punch needle':FH/2};
+  const SHELF = {Photography:-FH/2 + FH*.22, 'Photography 2':-FH/2 + FH*.42, Posters:-FH/2 + FH*.62, 'Mumbai Local':-FH/2 + FH*.82, 'Punch needle':FH/2};
   const FLOOR = 'Punch needle';
   let pv = 'fridge';
   (function buildFridge(){
