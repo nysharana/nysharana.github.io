@@ -142,7 +142,7 @@ decisions = ('<div class="rw-stage rw-row rw-dec">'
               + ('<svg class="rw-arr" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 14 C 18 4, 36 4, 54 12 M46 5 L55 12 L46 19"/></svg>' if k < 4 else '')
               for k, (i, a, c) in enumerate([('s-feel', 'How should your ad feel?', 'Set the tone'), ('s-notice', 'What should people notice?', 'Pick the hook'),
                                               ('s-visual', 'Pick a visual.', 'Choose a visual'), ('s-headline', 'Write your headline.', 'Write the headline')], 1))
-    + '<span class="rw-hand rw-dec-n">one decision per screen</span></div>')
+    + '</div>')
 
 twist = ('<div class="tw">'
     '<div class="ann-dev">' + '<div class="rw-ph"><div class="rw-scr"><img src="' + R + 's-twist.webp" alt="The client just changed the brief." loading="lazy"></div></div></div>'
