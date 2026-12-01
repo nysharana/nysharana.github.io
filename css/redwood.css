@@ -363,3 +363,5 @@
 /* prototype video */
 .rw-vid{margin:0}
 .rw-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#A9D3F2}
+/* hero phones: app nav pinned to the bottom of the screen */
+.rw-nn .rw-nav{position:absolute!important;z-index:4;left:.2%;right:auto;bottom:-1.2%;width:99%!important;top:auto!important;inset:auto auto -1.2% .2%;opacity:1!important;animation:none!important;transform:none!important}

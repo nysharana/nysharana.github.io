@@ -23,11 +23,15 @@ def step(img, alt, cap, note=''):
 laptop = (f'<div class="rw-lap"><div class="rw-lap-scr"><img src="{R}web-1.webp" alt="The Redwood website: plans, how a simulation works, and checkout." loading="lazy"></div>'
           '<div class="rw-lap-base"></div></div>')
 
+def navphone(img, alt, cls, nav):
+    return (f'<div class="rw-ph {cls}"><div class="rw-scr rw-nn"><img src="{R}nn-{img}.webp" alt="{alt}" loading="lazy">'
+            f'<img class="rw-nav" src="{R}nn-nav-{nav}.webp" alt="" aria-hidden="true"></div></div>')
+
 cyc = ['brief','s-feel','s-visual','s-headline','s-twist','s-review','s-reflect','shadow','ticket']
 hero = ('<div class="rw-stage rw-hero"><span class="rw-hl" aria-hidden="true">Try before<br>you decide.</span>'
-        + phone('worlds', 'Explore worlds: advertising, design, business and more.', 'rw-h1')
-        + '<div class="rw-ph rw-hc"><div class="rw-scr rw-cyc">' + ''.join(f'<img src="{R}{c}.webp" alt="" style="--i:{i}" loading="eager">' for i, c in enumerate(cyc)) + '</div></div>'
-        + phone('home', 'The Redwood app home screen.', 'rw-h2')
+        + navphone('worlds', 'Explore worlds: advertising, design, business and more.', 'rw-h1', 'worlds')
+        + '<div class="rw-ph rw-hc"><div class="rw-scr rw-cyc rw-nn">' + ''.join(f'<img src="{R}nn-{c}.webp" alt="" style="--i:{i}" loading="eager">' for i, c in enumerate(cyc)) + f'<img class="rw-nav" src="{R}nn-nav-worlds.webp" alt="" aria-hidden="true"></div></div>'
+        + navphone('home', 'The Redwood app home screen.', 'rw-h2', 'home')
         + '<span class="rw-hn" aria-hidden="true">one simulation, start to finish ↓</span></div>')
 
 arrow = '<svg class="rw-arr" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 14 C 18 4, 36 4, 54 12 M46 5 L55 12 L46 19"/></svg>'
