@@ -131,7 +131,7 @@ SECS = [
   SEC('Design', 'Explain first. ==Sell second.==', '', web_ann + '<p class="rw-sub">Checkout in three steps</p>' + web_flow),
   SEC('User Flow', 'Everything, ==end to end.==', '', flow),
   SEC('Design', 'Class 12 ==goes deeper.==', '', one12),
-  SEC('Off the Screen', 'Three cards. ==One real day.==', 'On a Shadow day, cards turn watching into doing.', '<div class="rw-cards2"><figure class="rw-cards"><img src="' + R + 'cards-three.webp" alt="Three Exploration Cards: Challenger, Conversation and Reflection." loading="lazy"></figure>' + '<div class="rw-cr rw-crc">' + cimg('cards-studio', 'A guide hands a student a Conversation card: Who gets the credit?') + cimg('cards-budget', 'A student reads a Challenger card: Half the budget.') + '</div></div>'),
+  SEC('Off the Screen', 'Three cards. ==One real day.==', 'On a Shadow day, cards turn watching into doing.', '<div class="rw-cards2"><figure class="rw-cards rw-c3">' + ''.join(f'<img src="{R}{n}.webp" alt="{a}" loading="lazy">' for n, a in [('card-budget', 'Challenger card: Half the budget.'), ('card-credit', 'Conversation card: Who gets the credit?'), ('card-reflect', 'Reflection card: Would you still do it?')]) + '</figure>' + '<div class="rw-cr rw-crc">' + cimg('cards-studio', 'A guide hands a student a Conversation card: Who gets the credit?') + cimg('cards-budget', 'A student reads a Challenger card: Half the budget.') + '</div></div>'),
   SEC('Campaign', 'One question, ==everywhere.==', 'Billboards, a campus booth and Instagram.', campaign),
   SEC('The Aftertaste', 'Not the right career. The confidence of having tried.', 'Every screen had to answer ==two people at once==.', '', True),
 ]

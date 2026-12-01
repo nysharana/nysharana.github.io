@@ -375,3 +375,7 @@
 .rw-crc{grid-template-columns:1fr 1fr}
 @media (max-width:860px){.rw-crc{grid-template-columns:1fr}}
 .rw-cards2 .rw-cards img{background:none!important;border-radius:0!important}
+.k-raw .rw-c3{display:grid!important;flex-direction:unset;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,36px);padding:clamp(20px,3.4vw,48px) clamp(16px,5vw,90px)!important}
+.rw-cards2 .rw-c3 img{max-width:none;width:100%;margin:0;background:none!important;border-radius:0!important}
+.rw-c3 img:nth-child(1){rotate:-3deg}.rw-c3 img:nth-child(3){rotate:3deg}
+@media (max-width:860px){.k-raw .rw-c3{gap:8px;padding:18px 12px!important}}
