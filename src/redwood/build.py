@@ -133,7 +133,7 @@ entry = '    {slug:"redwood",\n' + ',\n'.join('     ' + l for l in [
   'hero:' + J(hero),
   'd:' + J('An app and a website that let students try a career before they choose one.'),
   'tag:' + J('Try before you decide.'),
-  'sum:' + J('An app and website that let a 16-year-old ==try a career for an hour== before choosing the stream that shapes the next decade.'),
+  'sum:' + J('An app and website that let students ==try a career for an hour== before choosing the stream that shapes the next decade.'),
   'facts:' + J([['Discipline', 'UX/UI and service design'], ['Made', 'App, website, campaign'], ['For', 'Students and their parents'], ['Tools', 'Figma, FigJam']], ensure_ascii=False),
   'glance:' + J([['The problem', 'Students choose a stream with **no first-hand experience** of it.'], ['What I made', 'A **try-before-you-choose** app, website and real-world day.'], ['What stuck', 'It isn’t lack of direction. It’s **lack of exposure**.']], ensure_ascii=False),
   'secs:[\n' + ',\n'.join('      ' + x for x in SECS) + '\n     ]}'
