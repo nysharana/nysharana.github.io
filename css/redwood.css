@@ -374,3 +374,4 @@
 .rw-cards2 .rw-cards img{max-width:760px;margin:0 auto}
 .rw-crc{grid-template-columns:1fr 1fr}
 @media (max-width:860px){.rw-crc{grid-template-columns:1fr}}
+.rw-cards2 .rw-cards img{background:none!important;border-radius:0!important}
