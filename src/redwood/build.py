@@ -114,7 +114,9 @@ campaign = ('<div class="rw-camp2">'
   + '<div class="rw-cr rw-cr2">' + cimg('camp-experience', 'Billboard: Don’t just choose your future. Experience it.') + cimg('camp-tryit', 'The Try-It Station on a college campus.') + '</div>'
   + '<div class="rw-cr rw-cr3">' + cimg('camp-testdrive', 'Billboard: Your future could use a test drive.') + cimg('camp-ig', 'Instagram carousel: What if you could experience a career before choosing it?') + '</div>'
   + '</div>')
+proto_vid = ('<figure class="rw-vid"><video src="' + R + 'redwood-prototype.mp4" poster="' + R + 'redwood-prototype-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prototype walkthrough: from the home screen, through one advertising simulation, to booking a day in a real studio."></video></figure>')
 SECS = [
+  SEC('Prototype', 'One simulation, ==start to finish.==', '', proto_vid),
   SEC('Research', 'Big decision. ==Zero experience.==', '', problem_viz),
   SEC('Design', 'So: try it ==before choosing it.==', '', idea4),
   SEC('Research', 'What ==15 students== told me.', '', research_viz),

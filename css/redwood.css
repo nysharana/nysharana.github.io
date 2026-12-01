@@ -360,3 +360,6 @@
 @media (max-width:860px){.rw-cr2,.rw-cr3{grid-template-columns:minmax(0,1fr)}}
 
 @media (prefers-reduced-motion:reduce){.rw-lap-scr img,.rw-hero *{animation:none!important}.rw-cyc img{opacity:0}.rw-cyc img:nth-child(5){opacity:1}}
+/* prototype video */
+.rw-vid{margin:0}
+.rw-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#A9D3F2}
