@@ -365,3 +365,5 @@
 .rw-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#A9D3F2}
 /* hero phones: app nav pinned to the bottom of the screen */
 .rw-nn .rw-nav{position:absolute!important;z-index:4;left:.2%;right:auto;bottom:-1.2%;width:99%!important;top:auto!important;inset:auto auto -1.2% .2%;opacity:1!important;animation:none!important;transform:none!important}
+/* fewer progress-bar circles on Redwood: keep Prototype, first Research, Design 06, User Flow, Campaign, Aftertaste */
+#cs[data-theme="redwood"] .cs-ticks button:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(7)):not(:nth-child(10)):not(:nth-child(12)):not(:nth-child(13)){display:none}
