@@ -498,3 +498,24 @@
 .rw-c3 img:nth-child(1){rotate:none;transform:translateX(calc((1 - var(--p)) * 106%)) rotate(calc(-3deg * var(--p) - 4deg * (1 - var(--p))))}
 .rw-c3 img:nth-child(2){z-index:2;transform:scale(calc(1 + .04 * (1 - var(--p))))}
 .rw-c3 img:nth-child(3){rotate:none;transform:translateX(calc((1 - var(--p)) * -106%)) rotate(calc(3deg * var(--p) + 4deg * (1 - var(--p))))}
+
+/* after the fill, a gentle wave keeps running through the dots */
+@keyframes rwWave{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.22)}}
+.dr.rw-go .dr-r .dr-dots i.on,.pv-c.rw-go .pv-ppl i.on{animation:rwWave 4s ease-in-out infinite}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(1),.pv-c.rw-go .pv-ppl i.on:nth-child(1){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.09s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(2),.pv-c.rw-go .pv-ppl i.on:nth-child(2){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.18s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(3),.pv-c.rw-go .pv-ppl i.on:nth-child(3){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.27s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(4),.pv-c.rw-go .pv-ppl i.on:nth-child(4){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.36s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(5),.pv-c.rw-go .pv-ppl i.on:nth-child(5){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.45s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(6),.pv-c.rw-go .pv-ppl i.on:nth-child(6){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.54s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(7),.pv-c.rw-go .pv-ppl i.on:nth-child(7){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.63s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(8),.pv-c.rw-go .pv-ppl i.on:nth-child(8){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.72s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(9),.pv-c.rw-go .pv-ppl i.on:nth-child(9){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.81s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(10),.pv-c.rw-go .pv-ppl i.on:nth-child(10){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.90s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(11),.pv-c.rw-go .pv-ppl i.on:nth-child(11){animation-delay:calc(2.2s + var(--row,0) * .18s + 0.99s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(12),.pv-c.rw-go .pv-ppl i.on:nth-child(12){animation-delay:calc(2.2s + var(--row,0) * .18s + 1.08s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(13),.pv-c.rw-go .pv-ppl i.on:nth-child(13){animation-delay:calc(2.2s + var(--row,0) * .18s + 1.17s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(14),.pv-c.rw-go .pv-ppl i.on:nth-child(14){animation-delay:calc(2.2s + var(--row,0) * .18s + 1.26s)}
+.dr.rw-go .dr-r .dr-dots i.on:nth-child(15),.pv-c.rw-go .pv-ppl i.on:nth-child(15){animation-delay:calc(2.2s + var(--row,0) * .18s + 1.35s)}
+.pv-c.rw-go .pv-grid i.on{animation:rwWave 4s ease-in-out 2.2s infinite}
+@media (prefers-reduced-motion:reduce){.dr .dr-dots i.on,.pv-c .dr-dots i.on{animation:none!important}}
