@@ -914,6 +914,20 @@ body{background-attachment:fixed}
 .pg-tabs button sup{font:400 14px/0 var(--display);letter-spacing:0;color:var(--accent-text)}
 .pg-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .pg-tabs button[aria-pressed="true"] sup{color:var(--paper)}
+/* 6 Dec draft: shelf drop-down */
+.pg-tabs.pg-dd{position:relative!important;top:auto!important;padding:0!important;background:none!important;display:block;flex:none;width:max-content;margin-inline:0!important;overflow:visible!important}
+.pg-dd .pg-tg{min-width:210px;justify-content:space-between;background:var(--card)}
+.pg-dd .pg-tg span{flex:1;text-align:left}
+.pg-dd .pg-tg i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.pg-dd.open .pg-tg i{transform:translateY(2px) rotate(-135deg)}
+.pg-dd .pg-tg[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.pg-dd .pg-tg[aria-expanded="true"] sup{color:var(--paper)}
+.pg-menu{position:absolute;left:0;top:calc(100% - 4px);min-width:100%;display:flex;flex-direction:column;gap:2px;padding:6px;border:1.5px solid var(--ink);border-radius:18px;background:var(--card);z-index:20}
+.pg-menu[hidden]{display:none}
+.pg-dd .pg-menu button{border:0;border-radius:12px;justify-content:space-between;width:100%;padding:11px 14px;background:none}
+.pg-dd .pg-menu button:hover{background:var(--soft)}
+.pg-dd .pg-menu button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
 .pg-grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,42vw),1fr));gap:clamp(16px,2.4vw,30px)}
 .stamp{position:relative;margin:0;padding:12px 12px 10px;background:var(--card);
   -webkit-mask:radial-gradient(circle 5px,#0000 96%,#000) -7px -7px/14px 14px,linear-gradient(#000 0 0) 5px 5px/calc(100% - 10px) calc(100% - 10px) no-repeat;
@@ -3604,6 +3618,22 @@ html{scrollbar-gutter:stable}
     b.querySelector('sup').textContent = c === 'All' ? PLAY.length : PLAY.filter(p => p[0] === c).length;
     b.addEventListener('click', () => { pgNote(c); pv === 'grid' ? pgFilter(c) : fzFocus(c); }); pgTabs.appendChild(b);
   });
+  /* 6 Dec draft: the shelves sit in a drop-down instead of a row of pills */
+  (function pgDrop(){
+    const opts = [...pgTabs.querySelectorAll('button')];
+    const menu = document.createElement('div'); menu.className = 'pg-menu'; menu.id = 'pgMenu'; menu.hidden = true; opts.forEach(o => { o.setAttribute('role','menuitemradio'); menu.appendChild(o); });
+    const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'pg-tg'; tg.setAttribute('aria-haspopup','true'); tg.setAttribute('aria-expanded','false'); tg.setAttribute('aria-controls','pgMenu');
+    tg.innerHTML = '<span></span><sup></sup><i aria-hidden="true"></i>';
+    pgTabs.classList.add('pg-dd'); pgTabs.append(tg, menu);
+    const sync = () => { const on = opts.find(o => o.getAttribute('aria-pressed') === 'true') || opts[0]; tg.querySelector('span').textContent = on.dataset.c; tg.querySelector('sup').textContent = on.querySelector('sup').textContent; };
+    const open = v => { menu.hidden = !v; tg.setAttribute('aria-expanded', String(v)); pgTabs.classList.toggle('open', v); };
+    tg.addEventListener('click', e => { e.stopPropagation(); open(menu.hidden); });
+    opts.forEach(o => o.addEventListener('click', () => { open(false); tg.focus({preventScroll:true}); }));
+    document.addEventListener('click', e => { if (!pgTabs.contains(e.target)) open(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { open(false); tg.focus(); } });
+    new MutationObserver(sync).observe(menu, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    sync();
+  })();
   function pgNote(c){ const l = $('.pg-lede'); if (!l) return; l.classList.remove('swap'); void l.offsetWidth; l.textContent = PG_NOTE[c] || PG_NOTE.All; l.classList.add('swap'); }
   function scatter(){
     const vw = innerWidth, vh = innerHeight;
