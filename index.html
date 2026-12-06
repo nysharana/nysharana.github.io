@@ -1980,6 +1980,10 @@ html.gating #hero .r-name{opacity:0}
 @keyframes kFloat{50%{transform:translate(-50%,calc(-50% - 7px))}}
 @media (max-width:600px){.k-words{height:380px}.k-words span{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.k-words.in span{animation:none!important}}
+/* 6 Dec draft: RE:MIX words fall one by one, sway, and pile up at the bottom */
+#cs .k-words.fall span{left:0!important;top:0!important;transform:none!important;animation:none!important;opacity:0;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;line-height:1}
+#cs .k-words.fall b{top:30%}
+
 /* RE:MIX tidy (30 Oct) */
 .k-pick{gap:30px!important;padding:clamp(26px,3.4vw,44px)!important}
 .k-pick-sel{top:-5%!important;bottom:-5%!important}
@@ -3153,7 +3157,43 @@ html{scrollbar-gutter:stable}
       seen(v, go, stop); mStop.push(stop);
     });
     /* things that animate in once */
-    root.querySelectorAll('.k-deal,.k-steps,.k-words,.k-tick').forEach(el => RM ? el.classList.add('in') : seen(el, () => el.classList.add('in')));
+    root.querySelectorAll('.k-deal,.k-steps,.k-tick').forEach(el => RM ? el.classList.add('in') : seen(el, () => el.classList.add('in')));
+    /* 6 Dec draft: the words drop in one at a time, swaying like leaves, and collect at the bottom */
+    root.querySelectorAll('.k-words').forEach(box => {
+      box.classList.add('fall');
+      const ws = [...box.querySelectorAll('span')];
+      const rot = ws.map((w,i) => ((i * 37) % 13 - 6) * 0.9);
+      const spot = () => {
+        const W = box.clientWidth, H = box.clientHeight, pad = 14, gap = 8, rows = []; let row = [], used = 0;
+        ws.forEach(w => { const ww = w.offsetWidth; if (row.length && used + gap + ww > W - pad * 2) { rows.push(row); row = []; used = 0; } used += (row.length ? gap : 0) + ww; row.push(w); });
+        if (row.length) rows.push(row);
+        const out = new Map();
+        rows.forEach((r, ri) => {
+          const tot = r.reduce((a, w) => a + w.offsetWidth, 0) + gap * (r.length - 1); let x = (W - tot) / 2;
+          r.forEach(w => { out.set(w, [x, H - pad - (ri + 1) * (w.offsetHeight + 4) + 2]); x += w.offsetWidth + gap; });
+        });
+        return out;
+      };
+      const place = () => { const m = spot(); ws.forEach((w,i) => { const [x,y] = m.get(w); w.style.translate = x + 'px ' + y + 'px'; w.style.rotate = rot[i] + 'deg'; w.style.opacity = 1; }); };
+      let done = false;
+      const drop = () => {
+        if (done) return; done = true;
+        if (RM) return place();
+        const m = spot();
+        ws.forEach((w,i) => {
+          const [fx, fy] = m.get(w), k = [], amp = 26 + (i % 3) * 10, dir = i % 2 ? 1 : -1;
+          for (let t = 0; t <= 0.9001; t += 0.06) {
+            const sw = Math.sin(t * Math.PI * 3) * (1 - t);
+            k.push({offset: t, translate: (fx + dir * amp * sw) + 'px ' + (-50 + (fy + 50) * Math.pow(t / 0.9, 1.5)) + 'px', rotate: (rot[i] + dir * 16 * Math.sin(t * Math.PI * 3 + .6) * (1 - t)) + 'deg', opacity: Math.min(1, t * 6)});
+          }
+          k.push({offset: .95, translate: fx + 'px ' + (fy - 5) + 'px', rotate: rot[i] + 'deg', opacity: 1});
+          k.push({offset: 1, translate: fx + 'px ' + fy + 'px', rotate: rot[i] + 'deg', opacity: 1});
+          w.animate(k, {duration: 2400, delay: i * 320, easing: 'linear', fill: 'both'}).finished.then(() => { if (i === ws.length - 1) { ws.forEach(x => x.getAnimations().forEach(a => a.cancel())); place(); } });
+        });
+      };
+      addEventListener('resize', () => { if (done) { ws.forEach(x => x.getAnimations().forEach(a => a.cancel())); place(); } });
+      seen(box, drop);
+    });
     /* before / after */
     root.querySelectorAll('.k-cmp').forEach(c => {
       const r = c.querySelector('input'); let touched = false, a = null;
