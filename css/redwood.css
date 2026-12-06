@@ -379,3 +379,6 @@
 .rw-cards2 .rw-c3 img{max-width:none;width:100%;margin:0;background:none!important;border-radius:0!important}
 .rw-c3 img:nth-child(1){rotate:-3deg}.rw-c3 img:nth-child(3){rotate:3deg}
 @media (max-width:860px){.k-raw .rw-c3{gap:8px;padding:18px 12px!important}}
+/* prototype video fits the screen */
+.rw-vid{display:flex;justify-content:center}
+.rw-vid video{width:auto!important;max-width:100%;max-height:calc(100svh - 190px);margin:0 auto}
