@@ -32,6 +32,6 @@ _d = 'M100 40 C200 40 220 92 300 92 S420 70 500 70 S620 150 700 150 S840 196 900
 journey3 = ('<div class="jc"><span class="jc-k">How sure students feel <em>· from results day to the first months in a stream</em></span>'
   '<div class="jc-p"><span class="jc-ax"><b>↑ sure</b><b>unsure ↓</b></span><svg viewBox="0 0 1000 230" preserveAspectRatio="none" aria-label="Students feel less and less sure at each stage, and least sure in the first months of the new stream.">'
   '<defs><linearGradient id="jcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A9D3F2" stop-opacity=".7"/><stop offset="1" stop-color="#A9D3F2" stop-opacity="0"/></linearGradient></defs>'
-  f'<path class="jc-a" d="{_d} V230 H100Z"/><path class="jc-l" d="{_d}"/></svg>'
+  f'<path class="jc-a" d="{_d} V230 H100Z"/><path class="jc-l" pathLength="1" d="{_d}"/></svg>'
   + ''.join(f'<i class="jc-dot{" e" if k == 4 else ""}" style="left:{x/10}%;top:{y/230*100:.1f}%"><span>{feel[k]}</span></i>' for k, (x, y) in enumerate(pts))
   + '</div><ol class="jc-s">' + ''.join(f'<li><b>{s}</b><span>{p}</span></li>' for s, p in jstages) + '</ol></div>')

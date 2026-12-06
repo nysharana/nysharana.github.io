@@ -447,3 +447,23 @@
 .ann .rwan:nth-of-type(6),.ann .rwan:nth-of-type(6) .rwan-l{transition-delay:1450ms}
 @media (max-width:860px){.ann:not(.rw-go) .rwan.rwan-left,.ann:not(.rw-go) .rwan.rwan-right{translate:0 10px}}
 @media (prefers-reduced-motion:reduce){.ann .rwan,.ann .rwan-l{transition:none!important}}
+
+/* confidence curve draws itself on scroll */
+.jc .jc-p svg{clip-path:inset(-20px 0 -20px 0);transition:clip-path 1.9s cubic-bezier(.4,0,.4,1) .15s}
+.jc:not(.rw-go) .jc-p svg{clip-path:inset(-20px 100% -20px 0)}
+.jc .jc-a{transition:opacity 1s ease 1.6s}.jc:not(.rw-go) .jc-a{opacity:0}
+.jc .jc-dot{transition:opacity .4s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.jc:not(.rw-go) .jc-dot{opacity:0;transform:scale(.3)}
+.jc .jc-dot:nth-of-type(1){transition-delay:250ms}
+.jc .jc-dot:nth-of-type(2){transition-delay:620ms}
+.jc .jc-dot:nth-of-type(3){transition-delay:990ms}
+.jc .jc-dot:nth-of-type(4){transition-delay:1360ms}
+.jc .jc-dot:nth-of-type(5){transition-delay:1730ms}
+.jc .jc-s li{transition:opacity .5s ease}.jc:not(.rw-go) .jc-s li{opacity:0}
+.jc .jc-s li:nth-child(1){transition-delay:300ms}
+.jc .jc-s li:nth-child(2){transition-delay:670ms}
+.jc .jc-s li:nth-child(3){transition-delay:1040ms}
+.jc .jc-s li:nth-child(4){transition-delay:1410ms}
+.jc .jc-s li:nth-child(5){transition-delay:1780ms}
+.jc .jc-l{stroke-dasharray:none}
+@media (prefers-reduced-motion:reduce){.jc .jc-p svg,.jc .jc-l,.jc .jc-a,.jc .jc-dot,.jc .jc-s li{transition:none!important}}
