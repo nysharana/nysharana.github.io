@@ -408,6 +408,7 @@ body.cs-open .pal{display:none}
 .courses button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .courses button:hover{background:var(--soft)}
 .courses button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.more-pk{display:flex;justify-content:center;margin:clamp(28px,4vw,48px) 0 0}.more-pk[hidden]{display:none}.more-pk .cta{background:none!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .spread{columns:3 300px;column-gap:clamp(20px,3vw,44px)}
 .plate{break-inside:avoid;margin:0 0 clamp(44px,5vw,70px);padding-top:12px;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1.2)}
 .plate:hover,.plate.on{transform:rotate(0deg) translateY(-4px)}
@@ -2359,6 +2360,7 @@ html{scrollbar-gutter:stable}
       <div class="courses" id="courses" role="group" aria-label="Filter the work by course"></div>
     </header>
     <div class="spread" id="spread"></div>
+    <div class="more-pk" id="morePk" hidden><a class="cta" href="#play">Want to see more? →</a></div>
     <div class="g-foot">
       <p class="hand" style="margin:0">still hungry?</p>
       <a class="cta" href="#contact" data-go="contact">Ask for the bill →</a>
@@ -3115,11 +3117,14 @@ html{scrollbar-gutter:stable}
     b.addEventListener('click', () => {
       $$('#courses button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       $$('.plate').forEach(p => p.hidden = i !== 0 && (GROUP[p.dataset.c] || p.dataset.c) !== c);
+      $('#morePk').hidden = c !== 'Packaging';
       hovered = null; requestAnimationFrame(() => { if (lenis) lenis.resize(); });
     });
     courses.appendChild(b);
   });
   let hovered = null;
+  /* 6 Dec draft: more packaging (Swing) lives in Marinating */
+  $('#morePk a').addEventListener('click', e => { e.preventDefault(); go('play'); setTimeout(() => { const t = [...$$('#pgTabs button')].find(b => b.dataset.c === 'Packaging'); if (t) t.click(); }, 700); });
 
   /* ================= case study: a plate expands into the full recipe ================= */
   const cs = $('#cs'), csScroll = $('#csScroll'), csArt = $('#csArt'), prog = $('#csProg'), progBall = $('#progBall'), ticks = $('#csTicks');
@@ -3564,19 +3569,21 @@ html{scrollbar-gutter:stable}
     ["Posters", "King 18", "posters-03-virat-kohli", 0, "Posters"],
     ["Posters", "Abhinaya", "posters-04-abhinaya-dance", 0, "Posters"],
     ["Posters", "Koi", "posters-05-koi-fish", 0, "Posters"],
-    ["Swing", "The range", "swing-01-shelf", 1, "Swing"],
-    ["Swing", "On the grass", "swing-02-cover", 0, "Swing"],
-    ["Swing", "In hand", "swing-03-hand", 1, "Swing"],
-    ["Swing", "Round the back", "swing-04-lineup", 1, "Swing"],
-    ["Swing", "The illustrations", "swing-05-illustrations", 1, "Swing"],
-    ["Swing", "Slurpy Mango label", "swing-06-label-mango", 1, "Swing"],
+    ["Packaging", "Swing, the range", "swing-01-shelf", 1, "Packaging"],
+    ["Packaging", "Swing on the grass", "swing-02-cover", 0, "Packaging"],
+    ["Packaging", "Swing in hand", "swing-03-hand", 1, "Packaging"],
+    ["Packaging", "Round the back", "swing-04-lineup", 1, "Packaging"],
+    ["Illustration", "Five fruits, one girl", "swing-05-illustrations", 1, "Packaging"],
+    ["Illustration", "Slurpy Mango", "swing-06-label-mango", 1, "Packaging"],
+    ["Illustration", "Tasty Apple", "swing-07-label-apple", 1, "Packaging"],
     ["Punch needle", "Work in progress", "photography-16-punch-needle-wip", 0, "Punch needle"]
   ];
   const PG_NOTE = {
     All:'Ideas soaking up flavour. Nothing here was assigned.',
     Photography:'I love framing things, and finding type in the wild: signs, plaques, painted letters. And the odd sunset.',
     Posters:'Where I play with effects: halftones, blur, colour pushed a little too far, type that breaks the grid.',
-    Swing:'Juice cans for Paper Boat. A girl, five fruits, one orchard.',
+    Packaging:'Swing, a juice range for Paper Boat. Five flavours, one orchard.',
+    Illustration:'A girl and five fruits, drawn for the Swing labels.',
     'Punch needle':'Slow work for a fast brain. One loop at a time.'
   };
   const pgSrc = (f, big) => 'img/pg/' + (big ? '' : 't/') + f + '.jpg';
@@ -3641,7 +3648,7 @@ html{scrollbar-gutter:stable}
 
   /* ---------- inside the fridge (3D) ---------- */
   const fz = $('#fz'), cam = $('#fzCam'), FW = 880, FH = 800, FD = 560;
-  const SHELF = {Photography:-FH/2 + FH*.2, 'Photography 2':-FH/2 + FH*.4, Posters:-FH/2 + FH*.6, Swing:-FH/2 + FH*.8, 'Punch needle':FH/2};
+  const SHELF = {Photography:-FH/2 + FH*.2, 'Photography 2':-FH/2 + FH*.4, Posters:-FH/2 + FH*.6, Packaging:-FH/2 + FH*.8, 'Punch needle':FH/2};
   const FLOOR = 'Punch needle';
   let pv = 'fridge';
   (function buildFridge(){
