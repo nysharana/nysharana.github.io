@@ -155,6 +155,8 @@ else:
     old = re.search(r"    // hidden 1 Nov, add back later: \{slug:'redwood'.*\n", s)
     s = s[:old.start()] + block + s[old.end():] if old else s.replace("    /* NEW4 END */\n", "    /* NEW4 END */\n" + block, 1)
 link = '<link rel="stylesheet" href="css/redwood.css">'
+if 'js/redwood.js' not in s:
+    s = s.replace('</body>', '<script src="js/redwood.js" defer></script>\n</body>', 1) if '</body>' in s else s + '\n<script src="js/redwood.js" defer></script>\n'
 if link not in s:
     s = s.replace('<title>', link + '\n<title>', 1)
 # every image the case study uses must exist
