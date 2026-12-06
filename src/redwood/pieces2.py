@@ -158,7 +158,7 @@ WEB_STOPS = [
     (1460, [(32, 'l', 'The café job', 'Six steps, shown up front.'), (40, 'r', 'The app, on screen', 'Parents see what kids do.'), (63, 'l', '“Not for me” counts', 'Ruling a world out is progress.')]),
     (2230, [(42, 'l', 'Four steps', 'Plan, pay, code, play.'), (60, 'r', 'Parents can pay', 'UPI, card or netbanking.')]),
     (2830, [(56, 'l', 'Three plans', 'Prices upfront, ₹299 to ₹1,799.'), (58, 'r', 'One highlighted', 'The pick for most families.')]),
-    (3740, [(26, 'l', 'Questions first', 'Answered before anyone pays.'), (22, 'r', 'Career test? No.', 'Says plainly what it isn’t.')]),
+    (3888, [(14, 'l', 'Questions first', 'Answered before anyone pays.'), (10, 'r', 'Career test? No.', 'Says plainly what it isn’t.'), (88, 'l', 'Ends on the promise', 'Try before you decide.')]),
 ]
 web_scroll = ('<div class="wsc" style="--n:' + str(len(WEB_STOPS)) + '" data-stops="' + ','.join(str(y) for y, _ in WEB_STOPS) + '" data-h="4788">'
     '<div class="wsc-stick"><div class="ann ann-lap"><div class="ann-dev">'
