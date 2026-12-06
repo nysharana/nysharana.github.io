@@ -3,7 +3,7 @@
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('rw-go'); io.unobserve(e.target); } });
   }, {threshold: .35});
-  function scan(){ document.querySelectorAll('.dr, .pv-c').forEach(function(el){ if (!el.dataset.rwObs){ el.dataset.rwObs = 1; io.observe(el); } }); }
+  function scan(){ document.querySelectorAll('.dr, .pv-c, .ann').forEach(function(el){ if (!el.dataset.rwObs){ el.dataset.rwObs = 1; io.observe(el); } }); }
   new MutationObserver(scan).observe(document.body, {childList:true, subtree:true});
   scan();
 })();
