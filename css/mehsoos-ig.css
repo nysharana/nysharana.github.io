@@ -1,0 +1,9 @@
+/* Mehsoos: Instagram posts fan out from behind the phone on scroll */
+.ig-fan{position:relative;--p:0;overflow:hidden;border-radius:14px;background:#396456}
+.ig-fan img{display:block;border-radius:0!important;background:none!important}
+.ig-fan .ig-base{width:100%;height:auto}
+.ig-fan .ig-l,.ig-fan .ig-r,.ig-fan .ig-ph{position:absolute;height:auto}
+.ig-fan .ig-ph{left:39.65%;top:12.57%;width:21.35%;z-index:3}
+.ig-fan .ig-l{left:18.4%;top:28.05%;width:18.85%;z-index:2;transform:translateX(calc((1 - var(--p)) * 119.4%)) scale(calc(.86 + .14 * var(--p)))}
+.ig-fan .ig-r{left:63.2%;top:27.86%;width:18.45%;z-index:2;transform:translateX(calc((1 - var(--p)) * -119.8%)) scale(calc(.86 + .14 * var(--p)))}
+@media (prefers-reduced-motion:reduce){.ig-fan{--p:1!important}}
