@@ -150,3 +150,19 @@ twist = ('<div class="tw">'
     '<b>Not a quiz.<br>A real job.</b></div>'
     '<div class="ann-dev">' + '<div class="rw-ph"><div class="rw-scr"><img src="' + R + 's-reply.webp" alt="The café owner replies to your ad." loading="lazy"></div></div></div>'
     '</div>')
+
+# Website you can scroll through: the page moves inside the browser, and the markers change at each stop.
+WEB_STOPS = [
+    (0,    [(30, 'l', 'One clear promise', 'The idea in one line.'), (62, 'l', 'Two clear actions', 'Plans, or how it works.'), (52, 'r', 'Real worlds, upfront', 'Cards show what to try.')]),
+    (800,  [(16, 'l', 'Not a test', 'A taste of the real work.'), (48, 'r', 'Four promises', 'Brief, time, reflection, a guide.')]),
+    (1460, [(32, 'l', 'The café job', 'Six steps, shown up front.'), (40, 'r', 'The app, on screen', 'Parents see what kids do.'), (63, 'l', '“Not for me” counts', 'Ruling a world out is progress.')]),
+    (2230, [(42, 'l', 'Four steps', 'Plan, pay, code, play.'), (60, 'r', 'Parents can pay', 'UPI, card or netbanking.')]),
+    (2830, [(56, 'l', 'Three plans', 'Prices upfront, ₹299 to ₹1,799.'), (58, 'r', 'One highlighted', 'The pick for most families.')]),
+    (3740, [(26, 'l', 'Questions first', 'Answered before anyone pays.'), (22, 'r', 'Career test? No.', 'Says plainly what it isn’t.')]),
+]
+web_scroll = ('<div class="wsc" style="--n:' + str(len(WEB_STOPS)) + '" data-stops="' + ','.join(str(y) for y, _ in WEB_STOPS) + '" data-h="4788">'
+    '<div class="wsc-stick"><div class="ann ann-lap"><div class="ann-dev">'
+    '<div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span></span></div><div class="bw-scr wsc-scr">'
+    f'<img src="{R}web-1.webp" alt="The Redwood website, from the promise at the top to the plans and parent questions at the bottom." loading="eager" decoding="async"></div></div>'
+    + ''.join(f'<div class="rwg{" on" if k == 0 else ""}" data-s="{k}">' + pins(pts) + '</div>' for k, (_, pts) in enumerate(WEB_STOPS))
+    + '</div></div><ol class="wsc-dots">' + ''.join(f'<li{" class=on" if k == 0 else ""}></li>' for k in range(len(WEB_STOPS))) + '</ol></div></div>')

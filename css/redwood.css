@@ -467,3 +467,34 @@
 .jc .jc-s li:nth-child(5){transition-delay:1780ms}
 .jc .jc-l{stroke-dasharray:none}
 @media (prefers-reduced-motion:reduce){.jc .jc-p svg,.jc .jc-l,.jc .jc-a,.jc .jc-dot,.jc .jc-s li{transition:none!important}}
+/* website you scroll through */
+.wsc{position:relative;height:calc(var(--n) * 62svh + 40svh)}
+.wsc-stick{position:sticky;top:clamp(110px,14svh,140px)}
+.wsc .wsc-scr{aspect-ratio:1440/900;overflow:hidden;position:relative}
+.wsc .wsc-scr img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
+.wsc .rwg{position:absolute;inset:0;pointer-events:none}
+.wsc .rwg .rwan{transition:opacity .4s ease,translate .45s cubic-bezier(.2,.7,.2,1)}
+.wsc .rwg:not(.on) .rwan{opacity:0;transition-delay:0s!important}
+.wsc .rwg:not(.on) .rwan .rwan-l{transform:scaleX(0);transition-delay:0s!important}
+.wsc .rwg:not(.on) .rwan.rwan-left{translate:-14px -50%}.wsc .rwg:not(.on) .rwan.rwan-right{translate:14px -50%}
+.wsc .rwg.on .rwan:nth-of-type(1),.wsc .rwg.on .rwan:nth-of-type(1) .rwan-l{transition-delay:.15s}
+.wsc .rwg.on .rwan:nth-of-type(2),.wsc .rwg.on .rwan:nth-of-type(2) .rwan-l{transition-delay:.35s}
+.wsc .rwg.on .rwan:nth-of-type(3),.wsc .rwg.on .rwan:nth-of-type(3) .rwan-l{transition-delay:.55s}
+.wsc-dots{list-style:none;margin:14px 0 0;padding:0;display:flex;justify-content:center;gap:8px}
+.wsc-dots li{width:8px;height:8px;border-radius:50%;background:#C9D8E6;transition:background .3s,width .3s}
+.wsc-dots li.on{background:#C4161C;width:22px;border-radius:4px}
+@media (max-width:860px){
+  .wsc{height:calc(var(--n) * 70svh + 30svh)}
+  .wsc-stick{top:110px}
+  .wsc .ann-dev{position:relative}
+  .wsc .rwg{position:static;display:none}.wsc .rwg.on{display:block}
+  .wsc .rwg:not(.on) .rwan{translate:0 10px}
+}
+@media (prefers-reduced-motion:reduce){.wsc .wsc-scr img{transition:none}}
+@media (max-width:860px){.wsc .ann-lap .ann-dev{width:100%!important}}
+/* cards start stacked in the middle and deal out to three as you scroll */
+.rw-c3{--p:1}
+.rw-c3 img{position:relative;transition:none}
+.rw-c3 img:nth-child(1){rotate:none;transform:translateX(calc((1 - var(--p)) * 106%)) rotate(calc(-3deg * var(--p) - 4deg * (1 - var(--p))))}
+.rw-c3 img:nth-child(2){z-index:2;transform:scale(calc(1 + .04 * (1 - var(--p))))}
+.rw-c3 img:nth-child(3){rotate:none;transform:translateX(calc((1 - var(--p)) * -106%)) rotate(calc(3deg * var(--p) + 4deg * (1 - var(--p))))}
