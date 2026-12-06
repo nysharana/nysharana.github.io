@@ -3433,8 +3433,9 @@ html{scrollbar-gutter:stable}
     return res;
   }
   function aboutStops(root){
-    const out = $$(root + ' [data-stop]').map(el => { const r = docRect(el); return {x:r.r - 30, y:r.t - 14}; });
+    const out = $$(root + ' [data-stop]').map(el => { const r = docRect(el); return {x:r.r - (innerWidth < 600 ? -24 : 30), y:r.t + (innerWidth < 600 ? r.h * .35 : -14)}; });
     out.sort((a,b) => a.y - b.y);
+    if (out[0]) out[0].first = true;
     out.push(endStop());
     return out;
   }

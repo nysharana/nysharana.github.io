@@ -522,3 +522,14 @@
 /* 6 Dec: no widows anywhere on the Redwood page */
 #cs[data-theme="redwood"] :is(p,q,li,figcaption,small,dd,h2,h3,h4){text-wrap:pretty}
 #cs[data-theme="redwood"] :is(.k-sum,.pz q,.fc,.fc span,.fc-d span,.pv-src,.jc-k,.jc-k em,.dr-l,.k-h){text-wrap:balance}
+/* 6 Dec: on phones the user flow runs top to bottom, so no arrow points at nothing */
+@media (max-width:600px){
+  .fj .fc-row{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:6px}
+  .fj .fc-row>.fj-arr{rotate:90deg;width:26px;margin:4px 0}
+  .fj .fc-row>.fc:not(.fc-d){min-width:min(240px,100%)}
+  .fj .fc-br{flex-direction:row;align-items:flex-start;justify-content:center;gap:10px;width:100%}
+  .fj .fc-br>span{flex-direction:column;gap:4px;flex:1 1 0;max-width:160px}
+  .fj .fc-br>span .fc{width:100%}
+  .fj .fc-br em{min-width:0;text-align:center}
+  .fj .fc-br .fj-arr{rotate:90deg}
+}
