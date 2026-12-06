@@ -519,3 +519,6 @@
 .dr.rw-go .dr-r .dr-dots i.on:nth-child(15),.pv-c.rw-go .pv-ppl i.on:nth-child(15){animation-delay:calc(2.2s + var(--row,0) * .18s + 1.35s)}
 .pv-c.rw-go .pv-grid i.on{animation:rwWave 4s ease-in-out 2.2s infinite}
 @media (prefers-reduced-motion:reduce){.dr .dr-dots i.on,.pv-c .dr-dots i.on{animation:none!important}}
+/* 6 Dec: no widows anywhere on the Redwood page */
+#cs[data-theme="redwood"] :is(p,q,li,figcaption,small,dd,h2,h3,h4){text-wrap:pretty}
+#cs[data-theme="redwood"] :is(.k-sum,.pz q,.fc,.fc span,.fc-d span,.pv-src,.jc-k,.jc-k em,.dr-l,.k-h){text-wrap:balance}
