@@ -3384,6 +3384,8 @@ html{scrollbar-gutter:stable}
     if (id === 'work'){ setMode('work'); if (!fromHistory) setHash('work'); return; }
     if (id === 'about-me'){ setMode('about'); if (!fromHistory) setHash('about-me'); return; }
     if (id === 'play'){ setMode('play'); if (!fromHistory) setHash('play'); return; }
+    /* 7 Dec: deep link straight into a case study, e.g. #case-redwood (used by the PDF portfolio) */
+    if (id.startsWith('case-')){ const i = WORK.findIndex(w => w.slug === id.slice(5)); if (i >= 0 && !WORK[i].ph){ setMode('work'); setTimeout(() => { const a = [...document.querySelectorAll('#spread article')][REAL.indexOf(i)]; openCase(i, a ? (a.querySelector('.pic') || a) : document.body); }, 600); return; } }
     if (id === 'contact'){ if (!fromHistory) setHash(mode === 'work' ? 'work' : mode === 'about' ? 'about-me' : mode === 'play' ? 'play' : 'contact'); return scrollToEl($('#contact')); }
     if (mode !== 'home') setMode('home');
     if (!fromHistory) setHash(id === 'top' ? '' : id);
