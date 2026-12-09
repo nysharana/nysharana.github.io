@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehsoos · Where Memory Lives</title>
+<meta name="description" content="Mehsoos: an exhibition of the homes we grew up in. A concept exhibition by Nysha Rana.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+/* VOICE: unhurried and warm, like being shown round a relative's house.
+   IDEA: the exhibition is a house you walk into; the site opens its front door, then walks you through the decades.
+   PICTURE: a slatted green door in an arched opening that swings open onto a sunlit courtyard.
+   COLOUR and TYPE: lime-wash cream, courtyard green door, sindoor red threshold, haldi warmth; Montserrat only, light weights for softness.
+   LAYOUT: door, invitation, a timeline with a sticky decade, the reel, the visit, the threshold. */
+:root{color-scheme:dark;--bg:#A83224;--paper:#972B1F;--deep:#7C2117;--ink:#F3E7CC;--soft:#EED3C0;--red:#A83224;--haldi:#F0B868;--green:#39645D;--cream:#F3E7CC;--line:#f3e7cc33}
+.hi-d{font-family:"Tiro Devanagari Hindi",serif;font-weight:400}
+.duo{position:relative;overflow:hidden;isolation:isolate}.duo img{filter:grayscale(1) sepia(1) hue-rotate(-28deg) saturate(2.6) contrast(1.08) brightness(.98)}.duo::before,.duo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}.duo::before{background:#A83224;mix-blend-mode:color;opacity:.35}.duo::after{background:url(a/grain.png);opacity:.6;mix-blend-mode:multiply}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h2{font:300 clamp(34px,5vw,54px)/1.08 Montserrat,sans-serif;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}
+em{font-style:italic;font-weight:300}
+p,li,dd,small,.things span{text-wrap:pretty}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+p{max-width:60ch;margin:0 0 16px}a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--cream);border-color:var(--cream);color:var(--red)}
+:focus-visible{outline:2px solid var(--haldi);outline-offset:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.2s ease,transform 1.2s ease}.rv.on{opacity:1;transform:none}
+.pat{filter:brightness(0) invert(.92) sepia(.3);opacity:.3;height:44px;background:url(a/pattern.png) repeat-x 0 0/auto 44px;background-position-x:var(--px,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px max(5vw,20px);transition:background .5s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .w{height:16px;width:110px;color:var(--cream);display:block}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px);list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none}.nav ul a:not(.btn):hover{color:var(--haldi)}
+@media(max-width:720px){.nav li:not(:last-child){display:none}}
+</style>
+<nav class="nav" id="nav"><a href="#top" aria-label="Mehsoos, back to the door"><svg class="w" viewBox="0 130 490 71"><path fill-rule="evenodd" fill="currentColor" d="M169.4 136.0 L169.0 136.8 L169.0 195.6 L169.4 196.5 L170.2 196.9 L176.2 196.9 L177.0 196.6 L177.5 195.9 L177.6 170.6 L178.0 169.9 L178.5 169.5 L212.0 169.4 L212.6 169.8 L213.0 170.6 L213.1 196.1 L213.4 196.5 L214.2 196.9 L220.2 196.9 L221.0 196.6 L221.6 195.2 L221.6 136.9 L221.4 136.2 L220.6 135.8 L213.9 135.8 L213.1 136.4 L213.0 161.0 L212.4 161.9 L178.8 162.0 L178.1 161.8 L177.6 161.1 L177.5 136.5 L176.6 135.8 L169.9 135.8Z M455.5 135.9 L452.5 136.9 L448.1 139.1 L445.4 141.5 L443.4 144.0 L441.9 147.1 L440.9 151.6 L441.0 154.4 L442.0 158.2 L443.9 161.5 L446.2 163.9 L449.6 166.0 L451.5 166.9 L453.1 167.2 L454.8 168.0 L455.9 168.1 L457.5 168.9 L459.4 169.1 L461.6 170.0 L464.0 170.2 L465.4 170.9 L467.1 171.1 L468.9 171.9 L470.4 172.1 L472.9 173.1 L474.4 174.0 L476.8 176.2 L477.8 177.8 L478.2 180.5 L477.9 183.5 L476.9 185.4 L473.9 188.1 L470.0 189.8 L467.0 189.9 L465.6 190.2 L460.6 190.2 L455.5 189.6 L449.5 187.6 L447.2 186.5 L443.8 184.1 L443.0 183.9 L442.2 184.2 L440.0 189.0 L440.0 189.8 L440.2 190.2 L442.0 191.8 L445.6 193.9 L446.8 194.1 L448.1 194.9 L449.8 195.2 L451.4 196.0 L453.0 196.1 L455.0 196.9 L458.4 197.2 L464.9 197.4 L471.4 196.8 L472.9 196.1 L474.4 195.9 L476.8 194.9 L481.0 192.2 L482.6 190.8 L484.8 187.6 L486.0 184.6 L486.4 181.9 L486.2 177.0 L485.8 174.9 L483.9 171.4 L482.5 169.9 L478.5 167.0 L476.5 166.0 L474.6 165.5 L473.0 164.8 L471.5 164.5 L470.6 164.0 L468.9 163.8 L467.0 163.0 L464.9 162.8 L462.8 162.0 L461.0 161.8 L459.0 161.0 L457.5 160.8 L454.4 159.5 L451.6 157.2 L450.1 155.5 L449.4 153.4 L449.4 150.8 L450.0 148.6 L451.5 146.2 L454.2 144.1 L456.5 143.1 L458.4 142.9 L460.4 142.2 L461.9 142.1 L468.0 142.2 L470.6 143.0 L472.6 143.1 L474.1 143.9 L476.0 144.4 L480.0 146.4 L481.0 146.5 L481.9 145.6 L482.1 144.5 L482.9 143.2 L483.6 140.5 L482.6 139.5 L479.5 137.9 L473.4 135.9 L470.5 135.6 L467.0 134.9 L461.9 134.9 L459.9 135.1 L458.2 135.6Z M389.1 136.0 L387.9 136.6 L386.5 136.9 L384.8 137.8 L383.6 138.0 L378.2 141.1 L377.0 142.1 L371.9 147.4 L370.0 150.2 L367.9 154.5 L367.6 155.6 L367.0 156.9 L366.6 159.5 L365.9 162.0 L365.9 170.8 L366.8 173.6 L367.1 175.9 L369.2 181.0 L370.5 183.1 L371.5 184.2 L373.1 186.8 L376.6 190.1 L382.6 194.0 L386.9 195.8 L388.8 196.1 L390.2 196.8 L395.4 197.4 L399.9 197.4 L405.1 197.0 L407.8 196.1 L409.8 195.8 L414.1 193.9 L417.1 192.1 L421.2 188.9 L425.6 183.9 L426.2 182.4 L427.9 179.8 L428.2 178.5 L428.9 177.5 L430.0 173.6 L430.2 170.6 L430.9 167.4 L430.9 165.4 L430.1 160.9 L430.0 158.8 L429.1 156.5 L428.9 155.1 L428.1 153.8 L427.6 152.1 L423.9 146.2 L419.6 142.1 L416.4 139.9 L413.1 138.1 L410.6 137.0 L408.6 136.6 L407.4 136.0 L404.2 135.6 L400.9 134.9 L395.9 134.9 L392.5 135.6Z M392.1 143.1 L397.5 142.4 L399.1 142.4 L402.5 143.0 L404.6 143.1 L406.4 143.9 L408.0 144.2 L410.4 145.4 L414.2 148.0 L416.9 150.6 L419.1 154.0 L420.6 157.0 L421.0 158.6 L421.6 160.0 L422.0 164.8 L422.2 165.6 L421.9 171.2 L420.8 175.1 L419.6 177.6 L418.0 180.2 L415.9 182.6 L412.5 185.8 L409.8 187.4 L406.6 188.8 L405.0 189.0 L402.8 189.8 L395.2 189.9 L393.9 189.8 L391.6 189.0 L389.9 188.8 L388.6 188.0 L387.5 187.8 L385.6 186.8 L382.8 184.8 L380.1 182.5 L377.1 178.1 L375.1 173.5 L375.0 172.0 L374.2 169.0 L374.2 163.5 L374.9 161.2 L375.1 159.1 L377.1 154.5 L378.9 151.6 L383.5 147.1 L386.8 145.1 L389.0 144.1Z M314.2 136.1 L313.0 136.8 L309.5 137.9 L305.1 140.2 L303.2 141.9 L301.1 143.2 L299.1 145.2 L297.8 147.4 L296.1 149.2 L295.6 150.5 L295.0 151.2 L293.0 155.6 L292.8 157.1 L292.0 159.0 L291.6 162.0 L291.6 170.6 L291.9 172.9 L292.6 174.8 L293.0 176.8 L295.1 181.5 L297.1 184.8 L304.0 191.5 L306.0 192.8 L310.5 195.0 L312.8 195.9 L314.4 196.1 L317.1 197.0 L321.9 197.4 L326.0 197.4 L331.2 196.9 L332.9 196.2 L334.6 196.0 L336.2 195.2 L337.8 194.9 L341.4 193.0 L344.8 190.8 L346.4 189.2 L350.5 184.8 L352.0 182.5 L353.9 178.9 L354.9 176.2 L355.2 174.1 L355.9 172.4 L356.1 169.8 L356.0 160.9 L355.1 158.0 L355.0 156.8 L353.9 153.6 L351.1 148.6 L348.4 145.4 L345.5 142.5 L343.5 140.9 L341.9 140.0 L341.0 139.2 L338.2 137.9 L333.0 136.0 L326.2 134.9 L321.2 134.9 L318.8 135.5Z M317.8 143.1 L323.2 142.4 L329.4 143.0 L333.4 144.1 L337.5 146.2 L339.4 147.9 L343.8 152.5 L345.2 155.0 L346.8 158.5 L346.9 159.8 L347.8 162.9 L347.8 169.5 L347.5 171.0 L347.0 172.1 L346.8 174.0 L345.9 176.1 L343.0 181.1 L340.0 184.2 L335.9 187.1 L333.6 188.0 L332.4 188.8 L330.8 189.0 L329.2 189.6 L327.0 189.9 L320.8 189.9 L318.9 189.6 L314.9 188.5 L311.2 186.8 L308.9 185.2 L304.0 180.2 L301.1 174.8 L300.0 170.0 L300.0 162.6 L300.2 160.6 L301.1 157.9 L303.2 153.4 L306.4 149.5 L307.6 148.2 L308.8 147.6 L310.5 146.1 L314.5 144.1 L315.9 143.9Z M251.4 135.9 L249.8 136.6 L248.1 137.0 L243.9 139.2 L241.5 141.2 L239.0 144.4 L237.9 147.0 L236.9 151.0 L236.9 153.9 L237.9 158.1 L239.2 160.9 L242.2 163.9 L245.6 166.0 L246.2 166.1 L247.8 167.0 L248.6 167.1 L250.2 167.9 L251.6 168.1 L253.5 168.9 L255.6 169.2 L257.1 169.9 L259.6 170.2 L261.1 170.9 L263.2 171.1 L265.4 172.0 L266.6 172.1 L270.0 173.8 L272.8 176.2 L273.8 177.9 L274.0 179.1 L274.0 182.0 L273.8 183.5 L272.9 185.4 L269.6 188.2 L265.8 189.8 L263.0 189.9 L261.6 190.2 L256.2 190.2 L254.8 189.9 L251.9 189.8 L245.8 187.8 L241.2 185.4 L239.9 184.2 L238.8 184.0 L238.1 184.5 L237.1 186.4 L236.9 187.4 L236.0 189.0 L236.0 190.0 L236.6 190.8 L238.4 192.0 L241.6 193.9 L246.9 195.9 L248.9 196.1 L251.0 196.9 L254.5 197.2 L260.9 197.4 L267.4 196.8 L268.8 196.1 L270.8 195.8 L274.8 193.8 L278.5 190.9 L280.6 187.8 L282.0 184.5 L282.4 181.0 L282.1 176.4 L280.9 173.0 L280.0 171.6 L277.9 169.4 L274.8 167.1 L272.8 166.1 L270.9 165.6 L269.4 164.9 L268.2 164.8 L266.9 164.1 L264.9 163.8 L263.0 163.0 L260.9 162.8 L258.8 162.0 L256.9 161.8 L255.0 161.0 L253.5 160.8 L249.6 159.0 L247.8 157.6 L246.2 155.8 L245.4 153.8 L245.4 150.5 L246.5 147.5 L248.1 145.5 L252.0 143.2 L256.4 142.2 L262.5 142.1 L264.9 142.4 L266.6 143.0 L268.4 143.1 L269.8 143.8 L271.4 144.1 L276.1 146.5 L277.1 146.5 L277.6 146.0 L278.1 144.4 L278.9 143.0 L279.5 141.2 L279.5 140.4 L277.9 139.1 L273.6 137.1 L271.8 136.8 L270.0 136.0 L266.5 135.6 L264.0 135.0 L257.6 134.9 L254.8 135.5Z M124.5 136.0 L123.5 136.5 L121.5 137.0 L118.2 138.8 L117.4 139.0 L114.8 141.1 L113.4 142.5 L111.9 144.5 L110.1 148.5 L109.9 149.8 L109.9 154.5 L110.9 158.1 L113.0 161.6 L115.1 163.8 L117.0 164.8 L117.5 165.2 L117.5 165.6 L117.0 166.1 L115.2 166.9 L112.9 168.4 L109.9 171.5 L108.1 174.6 L107.2 178.5 L107.1 181.1 L108.0 185.2 L108.9 187.2 L110.5 189.5 L114.5 193.1 L120.1 195.8 L125.1 197.0 L129.4 197.4 L137.4 197.4 L139.5 197.0 L141.5 197.0 L143.9 196.2 L146.4 195.9 L148.0 195.1 L149.9 194.8 L152.1 193.8 L155.4 192.0 L156.9 190.4 L156.8 189.0 L155.2 186.2 L154.9 185.1 L154.1 184.6 L153.2 184.9 L150.2 186.8 L145.0 188.8 L143.1 189.0 L141.0 189.8 L132.2 190.2 L131.5 190.0 L126.2 189.8 L122.8 188.8 L120.2 187.5 L119.1 186.6 L117.5 185.0 L116.2 183.2 L115.9 181.0 L115.9 177.9 L116.2 175.6 L118.1 173.2 L119.8 171.9 L124.0 170.1 L129.8 169.4 L145.1 169.4 L145.9 169.1 L146.4 168.6 L146.6 167.9 L146.6 163.9 L146.2 162.9 L145.5 162.4 L129.2 162.2 L127.8 161.9 L125.4 161.8 L122.1 160.2 L120.0 158.4 L119.1 156.9 L118.4 154.8 L118.2 151.2 L119.1 148.6 L119.8 147.8 L122.2 145.2 L124.2 144.1 L126.6 143.1 L128.2 143.0 L131.4 142.2 L138.4 142.2 L141.9 143.0 L143.4 143.0 L145.6 143.9 L147.6 144.2 L151.2 145.9 L152.1 145.9 L152.8 145.2 L154.2 140.9 L154.1 139.8 L153.5 139.0 L149.0 137.1 L144.5 135.9 L142.0 135.8 L137.2 134.9 L131.6 134.9Z M3.9 136.4 L3.8 195.9 L4.4 196.8 L11.1 196.9 L11.8 196.6 L12.1 196.0 L12.1 157.0 L13.2 152.0 L15.5 148.0 L18.4 145.4 L20.8 144.0 L21.6 143.9 L23.2 143.1 L28.2 142.4 L29.6 142.4 L34.2 143.1 L38.4 145.1 L40.2 146.9 L41.4 148.4 L42.8 151.0 L43.6 153.8 L43.9 155.5 L43.9 195.8 L44.2 196.5 L45.2 196.9 L51.2 196.9 L51.9 196.6 L52.4 195.8 L52.2 158.4 L53.0 155.0 L53.1 153.2 L54.0 151.0 L56.1 147.4 L57.9 145.8 L60.8 144.1 L63.2 143.1 L68.2 142.4 L69.6 142.4 L74.4 143.1 L77.9 144.8 L81.8 148.4 L82.6 149.8 L83.8 152.5 L84.6 157.4 L84.5 195.8 L84.8 196.4 L85.6 196.9 L91.6 196.9 L92.8 196.4 L93.0 195.8 L93.0 156.0 L92.1 152.0 L92.0 150.2 L90.9 147.0 L88.6 143.0 L84.6 139.0 L81.2 137.0 L78.1 135.9 L75.1 135.5 L72.9 134.9 L67.4 135.0 L65.8 135.5 L62.5 136.0 L59.6 137.0 L57.5 138.1 L53.8 140.9 L51.1 144.1 L50.1 144.6 L49.2 143.9 L47.6 141.6 L46.2 140.2 L43.6 138.1 L41.5 137.0 L40.0 136.6 L38.5 135.9 L37.0 135.8 L34.1 135.0 L29.0 134.9 L23.2 136.0 L20.4 137.1 L17.4 138.9 L15.0 140.8 L12.8 143.5 L12.2 143.5 L11.9 143.0 L11.9 136.8 L11.5 136.0 L11.0 135.8 L4.8 135.8Z"/></svg></a>
+<ul><li><a href="#welcome">The exhibition</a></li><li><a href="#time">The homes</a></li><li><a href="#reel">Reel</a></li><li><a class="btn fill" href="#visit">Plan your visit</a></li></ul></nav>
+
+<style>
+.gate{height:300vh;position:relative;background:var(--bg)}
+.gate .st{position:sticky;top:0;height:100svh;overflow:hidden}
+.gate .duo{position:absolute;inset:0}.gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.25))}
+.gate svg{position:absolute;inset:0;width:100%;height:100%}
+.gate .hi{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,48px);padding:0 max(5vw,20px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;opacity:var(--t,1)}
+.gate .hi h1{font:600 clamp(32px,4.4vw,58px)/1.02 Montserrat,sans-serif;letter-spacing:-.025em;margin:0;max-width:13ch;text-wrap:balance}
+.gate .hi .hi-d{font-size:clamp(20px,2.2vw,26px);color:var(--haldi);margin:0 0 8px;line-height:1.3}
+.gate .hi .meta{margin:0;text-align:right;font-size:15px;line-height:1.6;color:var(--soft)}.gate .hi .meta b{display:block;font-weight:600;color:var(--cream);font-size:17px}
+@media(max-width:700px){.gate .hi{flex-direction:column;align-items:center;text-align:center;gap:14px}.gate .hi .meta{text-align:center}.gate .hi h1{max-width:none}}
+.gate .in{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;color:var(--cream);font:500 clamp(28px,4.4vw,52px)/1.12 Montserrat,sans-serif;letter-spacing:-.015em;opacity:var(--o,0);text-shadow:0 2px 24px #000c;padding:22vh 20px 11vh;max-width:none;background:linear-gradient(transparent,#2b0d08cc)}
+.gate .in em{font-weight:700;font-style:italic;font-size:1.12em;color:#fff4dc}
+</style>
+<header class="gate" id="top">
+<div class="st">
+<div class="duo"><img src="a/door.webp" alt="A rooftop terrace of an old haveli, with carved chairs under a monsoon sky" style="object-position:50% 72%"></div>
+<svg id="gsv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<pattern id="slat" width="2.2" height="10" patternUnits="userSpaceOnUse"><rect width="2.2" height="10" fill="#39645D"/><rect x="1.7" width=".35" height="10" fill="#2c4f49"/></pattern>
+<clipPath id="ac"><path d="M37.5 74 V40 A12.5 12.5 0 0 1 62.5 40 V74 Z"/></clipPath>
+<mask id="hole"><rect x="-500" y="-500" width="1100" height="1100" fill="#fff"/><g transform="translate(50 42) scale(1.08) translate(-50 -51)"><path id="hp" fill="#000" d="M37.5 74 V40 A12.5 12.5 0 0 1 62.5 40 V74 Z"/></g></mask>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".22"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient><radialGradient id="glow" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffd98f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-500" y="-500" width="1100" height="1100" fill="#A83224" mask="url(#hole)"/><ellipse cx="50" cy="42" rx="26" ry="30" fill="url(#warm)"/><g transform="translate(50 42) scale(1.08) translate(-50 -51)"><path id="fr" d="M36 74.6 V40 A14 14 0 0 1 64 40 V74.6" fill="none" stroke="#F3E7CC" stroke-opacity=".5" stroke-width=".6"/></g>
+<g transform="translate(50 42) scale(1.08) translate(-50 -51)"><g id="leaves"><g clip-path="url(#ac)">
+<rect x="37.5" y="27" width="25" height="47" fill="url(#glow)"/>
+<path d="M37.5 40 A12.5 12.5 0 0 1 62.5 40 Z" fill="#39645D"/><g stroke="#EAD5AC" stroke-width=".35" opacity=".8" fill="none"><path d="M50 40 L38.5 40 M50 40 L40 33.8 M50 40 L44.2 29 M50 40 L50 27.6 M50 40 L55.8 29 M50 40 L60 33.8 M50 40 L61.5 40"/><path d="M44 40 A6 6 0 0 1 56 40"/></g>
+<g id="lf"><rect x="37.5" y="40.4" width="12.4" height="33.6" fill="url(#slat)"/><g fill="none" stroke="#EAD5AC" stroke-opacity=".55" stroke-width=".3"><rect x="38.6" y="42" width="10.2" height="13"/><rect x="38.6" y="57.5" width="10.2" height="14.5"/></g><circle cx="48.4" cy="56.4" r=".55" fill="#B8742B"/></g>
+<g id="rf"><rect x="50.1" y="40.4" width="12.4" height="33.6" fill="url(#slat)"/><g fill="none" stroke="#EAD5AC" stroke-opacity=".55" stroke-width=".3"><rect x="51.2" y="42" width="10.2" height="13"/><rect x="51.2" y="57.5" width="10.2" height="14.5"/></g><circle cx="51.6" cy="56.4" r=".55" fill="#B8742B"/></g>
+</g></g>
+<path id="sill" d="M35 75.2 H65" stroke="#F0B868" stroke-width="1.1" stroke-linecap="round"/></g>
+</svg>
+<div class="hi"><div><p class="hi-d" lang="hi">आइए, अंदर आइए</p><h1>Come in. You’ve been here before.</h1></div><p class="meta"><b>12 Feb – 30 Apr 2027</b>The Courtyard House, Mumbai</p></div>
+<p class="in">You don’t look at the past here.<br><em>You step into it.</em></p>
+</div>
+</header>
+
+<style>
+.welcome{background:var(--bg);padding:clamp(80px,12vw,150px) 0}
+.wl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,6vw,90px);align-items:end}
+.wl .big{font:300 clamp(28px,3.8vw,44px)/1.28 Montserrat,sans-serif;margin:0;max-width:22ch;text-wrap:balance}
+.wl .big b{font-weight:500;color:var(--haldi)}
+.wl .side p{color:var(--soft)}
+@media(max-width:820px){.wl{grid-template-columns:1fr}}
+</style>
+<section class="welcome" id="welcome"><div class="wrap wl">
+<p class="big rv"><b>Mehsoos</b>, Hindi for <em>felt</em>, is a walk back into the Indian homes we grew up in, and the feelings that never moved out.</p>
+<div class="side rv"><p>Six homes from six cities and eight decades, rebuilt down to the smell of their cupboards. Inspired by <em>Amélie</em>, the film about the joy hidden in little things, and set entirely at home.</p><a class="btn" href="#time">Walk through the homes</a></div>
+</div></section>
+<div class="pat" aria-hidden="true"></div>
+
+<style>
+.time{--ink:#2B1A14;--soft:#6B5446;--line:#2b1a1424;background:#EAD5AC;color:var(--ink);padding:clamp(80px,11vw,140px) 0}
+.th{margin-bottom:clamp(30px,5vw,60px)}.th p{color:var(--soft)}
+.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px)}
+.clock{position:sticky;top:90px;align-self:start;height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center}
+.clock .yr{font:300 clamp(80px,11vw,150px)/.9 Montserrat,sans-serif;letter-spacing:-.04em;color:var(--c,#A83224);transition:color .8s}
+.clock .hd{font-size:clamp(28px,3vw,38px);color:var(--c,#A83224);transition:color .8s;margin-top:14px;line-height:1.2}
+.clock .ct{font-size:18px;font-weight:500;margin-top:18px}
+.rail{position:relative;height:2px;background:var(--line);margin-top:34px;max-width:320px}
+.rail i{position:absolute;inset:0 auto 0 0;width:var(--pr,0%);background:var(--c,#A83224);transition:width .6s,background .8s}
+.rail span{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#EAD5AC;border:2px solid var(--line);transform:translateX(-50%)}
+.rail span.on{border-color:var(--c,#A83224);background:var(--c,#A83224)}
+.stop{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.stop .m{display:none;font:300 64px/1 Montserrat,sans-serif;color:var(--c);letter-spacing:-.03em;margin-bottom:16px}
+.win{width:100%;max-width:440px;aspect-ratio:5/4;border-radius:999px 999px 6px 6px;background:var(--c);position:relative;overflow:hidden;margin-bottom:30px}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.2)}
+.win .hw{position:absolute;left:0;right:0;top:18%;text-align:center;font-size:clamp(34px,4vw,48px);color:var(--cream);z-index:3;text-shadow:0 2px 18px #0005}
+.win .wp{z-index:3;position:absolute;left:0;right:0;bottom:0;height:30%;background:url(a/pattern.png) repeat-x 0 100%/auto 100%;filter:brightness(0) invert(.92) sepia(.4);opacity:.35;background-position-x:var(--px,0)}
+.stop h3{font:400 clamp(26px,3vw,34px)/1.15 Montserrat,sans-serif;margin:0 0 6px}
+.stop .where{font-size:15px;font-weight:500;color:var(--c);margin:0 0 14px}
+.stop .feel{font-size:18px;font-style:italic;font-weight:300;margin:0 0 24px}
+.things{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:560px}
+.things li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.45;align-items:start}
+.things b{width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--cream);font:500 12px/24px Montserrat,sans-serif;text-align:center}
+.smp{font-size:13px;color:var(--soft);margin:30px 0 0}
+@media(max-width:860px){.tl{grid-template-columns:1fr}.clock{display:none}.stop{min-height:0;padding:44px 0;border-top:1px solid var(--line)}.stop .m{display:block}.things{grid-template-columns:1fr}}
+</style>
+<section class="time" id="time"><div class="wrap">
+<div class="th rv"><h2>Living across <em>time</em>.</h2><p>Eight decades, one house at a time. Every room has four things waiting to be found.</p></div>
+<div class="tl">
+<div class="clock" id="clock" aria-hidden="true"><div class="yr" id="yr">1940s</div><div class="ct" id="ct">Jaipur</div><div class="rail"><i></i></div></div>
+<div id="stops"></div>
+</div>
+<p class="smp">Room themes and objects are sample content for this concept.</p>
+</div></section>
+<div class="pat" aria-hidden="true"></div>
+
+<style>
+.reel{position:relative;height:100svh;min-height:520px;background:#000;color:var(--cream);overflow:hidden}.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .ov{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,20px) clamp(28px,6vh,60px);display:flex;justify-content:flex-end;align-items:end;gap:20px;flex-wrap:wrap}
+.reel .ov h2{margin:0;font-size:clamp(28px,4vw,46px)}.reel .ctl{display:flex;gap:10px}.reel .ctl .btn{background:#0004;backdrop-filter:blur(6px)}
+.brk{background:var(--bg);overflow:hidden;padding:clamp(14px,2vw,22px) 0;border-bottom:1px solid var(--line)}
+.tick{display:flex;width:max-content;white-space:nowrap;font:300 clamp(22px,2.8vw,34px)/1.3 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--cream);animation:mq 45s linear infinite}.tick>div{padding-right:.6em}.brk:hover .tick{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}.tick span{color:var(--haldi)}.tick .en{font:300 .82em Montserrat,sans-serif;letter-spacing:-.02em}
+.rl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px);align-items:center}
+.frame{position:relative;border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/3.3;background:#0003}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;border:0;background:var(--cream);color:var(--red);font-size:20px;cursor:pointer;transition:transform .4s,opacity .4s}
+.play:hover{transform:scale(1.06)}.play.hide{opacity:0;pointer-events:none}
+.reel p{color:#f3e7ccd0}
+@media(max-width:820px){.rl{grid-template-columns:1fr}}
+</style>
+<section class="reel" id="reel"><video id="vid" src="a/reel.mp4" poster="a/01-logo-animation-poster.webp" playsinline muted loop preload="metadata"></video>
+<div class="ov"><div class="ctl"><button class="btn" id="play" type="button">Pause</button><button class="btn" id="mute" type="button">Sound on</button></div></div></section>
+<div class="brk" aria-hidden="true"><div class="tick" id="tick"><div>Homes change, feelings stay <span>·</span> Where memory lives <span>·</span> Living across time <span>·</span> Come in, you’ve been here before <span>·</span></div><div>Homes change, feelings stay <span>·</span> Where memory lives <span>·</span> Living across time <span>·</span> Come in, you’ve been here before <span>·</span></div></div></div>
+
+<style>
+.visit{background:var(--bg);padding:clamp(80px,11vw,140px) 0}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.vt dl{margin:30px 0 0;display:grid;grid-template-columns:7em minmax(0,1fr);border-top:1px solid var(--line)}
+.vt dt,.vt dd{padding:15px 0;border-bottom:1px solid var(--line);margin:0}
+.vt dt{font-size:14px;font-weight:500;color:var(--haldi)}.vt dd{font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.plan{background:var(--deep);border-radius:8px;padding:16px}.plan img{width:100%;display:block;border-radius:4px}
+.plan p{font-size:14px;color:var(--soft);margin:12px 2px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--cream);color:var(--red);padding:12px 22px;border-radius:999px;font-size:14px;opacity:0;transition:all .4s;z-index:30;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.vg{grid-template-columns:1fr}}
+</style>
+<section class="visit" id="visit"><div class="wrap vg">
+<div class="vt rv"><h2>Come home for <em>an afternoon</em>.</h2>
+<p>Give yourself about ninety minutes. Some rooms ask you to sit on the floor, so wear something comfortable.</p>
+<dl>
+<dt>Dates</dt><dd>12 February – 30 April 2027</dd>
+<dt>Hours</dt><dd>Open daily, 11 AM – 8 PM · last entry 7 PM</dd>
+<dt>Where</dt><dd>The Courtyard House, Kala Ghoda, Fort, Mumbai</dd>
+<dt>Tickets</dt><dd>₹250 · students and over-60s ₹120 · under-12s free</dd>
+<dt>Access</dt><dd>Step-free entry and accessible restrooms</dd>
+</dl>
+<div class="acts"><button class="btn fill" type="button" id="cp">Copy dates and address</button><a class="btn" href="#time">See the homes</a></div>
+<p class="smp">Dates, venue and prices are sample details for this concept.</p>
+</div>
+<div class="plan rv"><img src="a/map.webp" alt="Floor plan: entry, rooms for Mumbai, Kolkata, Delhi, Jaipur, Chennai and Guwahati, a temporary exhibition and the exit" loading="lazy"><p>So nobody gets lost in a memory.</p></div>
+</div></section>
+
+<style>
+.foot{background:var(--deep);color:var(--cream);text-align:center;padding:clamp(80px,11vw,130px) 20px 0}
+.foot .q{font:300 clamp(30px,5vw,58px)/1.15 Montserrat,sans-serif;margin:0 auto 44px;max-width:none}
+.foot .lg{display:block;margin:0 auto;width:clamp(180px,24vw,260px)}
+.foot small{display:block;font-size:13px;opacity:.75;margin:34px 0 40px}
+.foot .pat{filter:brightness(0) invert(.93) sepia(.35);opacity:.4;margin:0 -20px}
+</style>
+<footer class="foot">
+<p class="q rv">Homes change.<br><em>Feelings stay.</em></p>
+<svg class="lg" viewBox="0 0 490 201" role="img" aria-label="Mehsoos"><path fill-rule="evenodd" fill="currentColor" d="M198.8 83.8 L198.8 89.2 L199.0 89.9 L199.9 90.4 L298.4 90.4 L299.4 89.8 L299.6 89.0 L299.6 84.0 L299.4 83.2 L298.5 82.8 L199.8 82.8 L199.4 82.9Z M291.0 29.9 L290.5 30.1 L290.0 30.9 L290.0 73.1 L290.1 73.5 L291.0 74.1 L298.5 74.1 L299.4 73.6 L299.6 72.9 L299.5 30.9 L299.2 30.4 L298.5 29.9Z M245.4 29.9 L244.6 30.4 L244.2 31.6 L244.2 72.9 L244.5 73.6 L245.4 74.1 L253.0 74.1 L253.4 74.0 L254.0 73.2 L254.0 31.0 L253.8 30.4 L253.0 29.9Z M199.6 29.9 L198.9 30.5 L198.8 30.9 L198.8 73.1 L198.9 73.5 L199.8 74.1 L207.1 74.1 L207.5 74.0 L208.1 73.1 L208.2 30.8 L208.1 30.4 L207.4 29.9Z M198.8 16.4 L198.8 21.0 L199.4 21.9 L209.6 22.0 L210.2 21.8 L212.8 18.6 L215.4 16.1 L218.9 14.2 L222.8 13.1 L230.1 13.0 L232.1 13.2 L235.1 14.2 L238.4 16.1 L240.5 18.1 L242.1 20.9 L243.5 22.0 L255.2 22.0 L256.6 20.9 L257.9 18.8 L259.8 16.9 L264.2 14.2 L268.0 13.1 L275.6 13.0 L276.9 13.1 L279.8 14.0 L282.5 15.2 L285.6 18.1 L287.6 20.4 L288.1 21.5 L288.9 22.0 L297.4 22.0 L298.1 21.1 L297.9 19.2 L295.9 15.1 L294.1 12.5 L290.9 9.2 L287.5 7.1 L284.9 6.0 L283.5 5.8 L281.1 4.9 L276.9 4.5 L271.9 4.5 L267.4 4.9 L261.5 6.9 L259.1 8.1 L255.4 10.9 L253.9 12.4 L252.1 15.0 L251.5 15.5 L251.0 15.4 L250.4 14.8 L249.4 12.8 L245.9 9.2 L242.8 7.2 L240.0 6.0 L236.5 4.9 L234.0 4.6 L227.0 4.5 L223.0 4.9 L221.2 5.6 L219.2 6.0 L215.1 8.1 L212.1 10.2 L210.1 12.2 L208.9 14.2 L207.8 15.1 L200.0 15.2 L199.2 15.5Z M169.4 136.0 L169.0 136.8 L169.0 195.6 L169.4 196.5 L170.2 196.9 L176.2 196.9 L177.0 196.6 L177.5 195.9 L177.6 170.6 L178.0 169.9 L178.5 169.5 L212.0 169.4 L212.6 169.8 L213.0 170.6 L213.1 196.1 L213.4 196.5 L214.2 196.9 L220.2 196.9 L221.0 196.6 L221.6 195.2 L221.6 136.9 L221.4 136.2 L220.6 135.8 L213.9 135.8 L213.1 136.4 L213.0 161.0 L212.4 161.9 L178.8 162.0 L178.1 161.8 L177.6 161.1 L177.5 136.5 L176.6 135.8 L169.9 135.8Z M455.5 135.9 L452.5 136.9 L448.1 139.1 L445.4 141.5 L443.4 144.0 L441.9 147.1 L440.9 151.6 L441.0 154.4 L442.0 158.2 L443.9 161.5 L446.2 163.9 L449.6 166.0 L451.5 166.9 L453.1 167.2 L454.8 168.0 L455.9 168.1 L457.5 168.9 L459.4 169.1 L461.6 170.0 L464.0 170.2 L465.4 170.9 L467.1 171.1 L468.9 171.9 L470.4 172.1 L472.9 173.1 L474.4 174.0 L476.8 176.2 L477.8 177.8 L478.2 180.5 L477.9 183.5 L476.9 185.4 L473.9 188.1 L470.0 189.8 L467.0 189.9 L465.6 190.2 L460.6 190.2 L455.5 189.6 L449.5 187.6 L447.2 186.5 L443.8 184.1 L443.0 183.9 L442.2 184.2 L440.0 189.0 L440.0 189.8 L440.2 190.2 L442.0 191.8 L445.6 193.9 L446.8 194.1 L448.1 194.9 L449.8 195.2 L451.4 196.0 L453.0 196.1 L455.0 196.9 L458.4 197.2 L464.9 197.4 L471.4 196.8 L472.9 196.1 L474.4 195.9 L476.8 194.9 L481.0 192.2 L482.6 190.8 L484.8 187.6 L486.0 184.6 L486.4 181.9 L486.2 177.0 L485.8 174.9 L483.9 171.4 L482.5 169.9 L478.5 167.0 L476.5 166.0 L474.6 165.5 L473.0 164.8 L471.5 164.5 L470.6 164.0 L468.9 163.8 L467.0 163.0 L464.9 162.8 L462.8 162.0 L461.0 161.8 L459.0 161.0 L457.5 160.8 L454.4 159.5 L451.6 157.2 L450.1 155.5 L449.4 153.4 L449.4 150.8 L450.0 148.6 L451.5 146.2 L454.2 144.1 L456.5 143.1 L458.4 142.9 L460.4 142.2 L461.9 142.1 L468.0 142.2 L470.6 143.0 L472.6 143.1 L474.1 143.9 L476.0 144.4 L480.0 146.4 L481.0 146.5 L481.9 145.6 L482.1 144.5 L482.9 143.2 L483.6 140.5 L482.6 139.5 L479.5 137.9 L473.4 135.9 L470.5 135.6 L467.0 134.9 L461.9 134.9 L459.9 135.1 L458.2 135.6Z M389.1 136.0 L387.9 136.6 L386.5 136.9 L384.8 137.8 L383.6 138.0 L378.2 141.1 L377.0 142.1 L371.9 147.4 L370.0 150.2 L367.9 154.5 L367.6 155.6 L367.0 156.9 L366.6 159.5 L365.9 162.0 L365.9 170.8 L366.8 173.6 L367.1 175.9 L369.2 181.0 L370.5 183.1 L371.5 184.2 L373.1 186.8 L376.6 190.1 L382.6 194.0 L386.9 195.8 L388.8 196.1 L390.2 196.8 L395.4 197.4 L399.9 197.4 L405.1 197.0 L407.8 196.1 L409.8 195.8 L414.1 193.9 L417.1 192.1 L421.2 188.9 L425.6 183.9 L426.2 182.4 L427.9 179.8 L428.2 178.5 L428.9 177.5 L430.0 173.6 L430.2 170.6 L430.9 167.4 L430.9 165.4 L430.1 160.9 L430.0 158.8 L429.1 156.5 L428.9 155.1 L428.1 153.8 L427.6 152.1 L423.9 146.2 L419.6 142.1 L416.4 139.9 L413.1 138.1 L410.6 137.0 L408.6 136.6 L407.4 136.0 L404.2 135.6 L400.9 134.9 L395.9 134.9 L392.5 135.6Z M392.1 143.1 L397.5 142.4 L399.1 142.4 L402.5 143.0 L404.6 143.1 L406.4 143.9 L408.0 144.2 L410.4 145.4 L414.2 148.0 L416.9 150.6 L419.1 154.0 L420.6 157.0 L421.0 158.6 L421.6 160.0 L422.0 164.8 L422.2 165.6 L421.9 171.2 L420.8 175.1 L419.6 177.6 L418.0 180.2 L415.9 182.6 L412.5 185.8 L409.8 187.4 L406.6 188.8 L405.0 189.0 L402.8 189.8 L395.2 189.9 L393.9 189.8 L391.6 189.0 L389.9 188.8 L388.6 188.0 L387.5 187.8 L385.6 186.8 L382.8 184.8 L380.1 182.5 L377.1 178.1 L375.1 173.5 L375.0 172.0 L374.2 169.0 L374.2 163.5 L374.9 161.2 L375.1 159.1 L377.1 154.5 L378.9 151.6 L383.5 147.1 L386.8 145.1 L389.0 144.1Z M314.2 136.1 L313.0 136.8 L309.5 137.9 L305.1 140.2 L303.2 141.9 L301.1 143.2 L299.1 145.2 L297.8 147.4 L296.1 149.2 L295.6 150.5 L295.0 151.2 L293.0 155.6 L292.8 157.1 L292.0 159.0 L291.6 162.0 L291.6 170.6 L291.9 172.9 L292.6 174.8 L293.0 176.8 L295.1 181.5 L297.1 184.8 L304.0 191.5 L306.0 192.8 L310.5 195.0 L312.8 195.9 L314.4 196.1 L317.1 197.0 L321.9 197.4 L326.0 197.4 L331.2 196.9 L332.9 196.2 L334.6 196.0 L336.2 195.2 L337.8 194.9 L341.4 193.0 L344.8 190.8 L346.4 189.2 L350.5 184.8 L352.0 182.5 L353.9 178.9 L354.9 176.2 L355.2 174.1 L355.9 172.4 L356.1 169.8 L356.0 160.9 L355.1 158.0 L355.0 156.8 L353.9 153.6 L351.1 148.6 L348.4 145.4 L345.5 142.5 L343.5 140.9 L341.9 140.0 L341.0 139.2 L338.2 137.9 L333.0 136.0 L326.2 134.9 L321.2 134.9 L318.8 135.5Z M317.8 143.1 L323.2 142.4 L329.4 143.0 L333.4 144.1 L337.5 146.2 L339.4 147.9 L343.8 152.5 L345.2 155.0 L346.8 158.5 L346.9 159.8 L347.8 162.9 L347.8 169.5 L347.5 171.0 L347.0 172.1 L346.8 174.0 L345.9 176.1 L343.0 181.1 L340.0 184.2 L335.9 187.1 L333.6 188.0 L332.4 188.8 L330.8 189.0 L329.2 189.6 L327.0 189.9 L320.8 189.9 L318.9 189.6 L314.9 188.5 L311.2 186.8 L308.9 185.2 L304.0 180.2 L301.1 174.8 L300.0 170.0 L300.0 162.6 L300.2 160.6 L301.1 157.9 L303.2 153.4 L306.4 149.5 L307.6 148.2 L308.8 147.6 L310.5 146.1 L314.5 144.1 L315.9 143.9Z M251.4 135.9 L249.8 136.6 L248.1 137.0 L243.9 139.2 L241.5 141.2 L239.0 144.4 L237.9 147.0 L236.9 151.0 L236.9 153.9 L237.9 158.1 L239.2 160.9 L242.2 163.9 L245.6 166.0 L246.2 166.1 L247.8 167.0 L248.6 167.1 L250.2 167.9 L251.6 168.1 L253.5 168.9 L255.6 169.2 L257.1 169.9 L259.6 170.2 L261.1 170.9 L263.2 171.1 L265.4 172.0 L266.6 172.1 L270.0 173.8 L272.8 176.2 L273.8 177.9 L274.0 179.1 L274.0 182.0 L273.8 183.5 L272.9 185.4 L269.6 188.2 L265.8 189.8 L263.0 189.9 L261.6 190.2 L256.2 190.2 L254.8 189.9 L251.9 189.8 L245.8 187.8 L241.2 185.4 L239.9 184.2 L238.8 184.0 L238.1 184.5 L237.1 186.4 L236.9 187.4 L236.0 189.0 L236.0 190.0 L236.6 190.8 L238.4 192.0 L241.6 193.9 L246.9 195.9 L248.9 196.1 L251.0 196.9 L254.5 197.2 L260.9 197.4 L267.4 196.8 L268.8 196.1 L270.8 195.8 L274.8 193.8 L278.5 190.9 L280.6 187.8 L282.0 184.5 L282.4 181.0 L282.1 176.4 L280.9 173.0 L280.0 171.6 L277.9 169.4 L274.8 167.1 L272.8 166.1 L270.9 165.6 L269.4 164.9 L268.2 164.8 L266.9 164.1 L264.9 163.8 L263.0 163.0 L260.9 162.8 L258.8 162.0 L256.9 161.8 L255.0 161.0 L253.5 160.8 L249.6 159.0 L247.8 157.6 L246.2 155.8 L245.4 153.8 L245.4 150.5 L246.5 147.5 L248.1 145.5 L252.0 143.2 L256.4 142.2 L262.5 142.1 L264.9 142.4 L266.6 143.0 L268.4 143.1 L269.8 143.8 L271.4 144.1 L276.1 146.5 L277.1 146.5 L277.6 146.0 L278.1 144.4 L278.9 143.0 L279.5 141.2 L279.5 140.4 L277.9 139.1 L273.6 137.1 L271.8 136.8 L270.0 136.0 L266.5 135.6 L264.0 135.0 L257.6 134.9 L254.8 135.5Z M124.5 136.0 L123.5 136.5 L121.5 137.0 L118.2 138.8 L117.4 139.0 L114.8 141.1 L113.4 142.5 L111.9 144.5 L110.1 148.5 L109.9 149.8 L109.9 154.5 L110.9 158.1 L113.0 161.6 L115.1 163.8 L117.0 164.8 L117.5 165.2 L117.5 165.6 L117.0 166.1 L115.2 166.9 L112.9 168.4 L109.9 171.5 L108.1 174.6 L107.2 178.5 L107.1 181.1 L108.0 185.2 L108.9 187.2 L110.5 189.5 L114.5 193.1 L120.1 195.8 L125.1 197.0 L129.4 197.4 L137.4 197.4 L139.5 197.0 L141.5 197.0 L143.9 196.2 L146.4 195.9 L148.0 195.1 L149.9 194.8 L152.1 193.8 L155.4 192.0 L156.9 190.4 L156.8 189.0 L155.2 186.2 L154.9 185.1 L154.1 184.6 L153.2 184.9 L150.2 186.8 L145.0 188.8 L143.1 189.0 L141.0 189.8 L132.2 190.2 L131.5 190.0 L126.2 189.8 L122.8 188.8 L120.2 187.5 L119.1 186.6 L117.5 185.0 L116.2 183.2 L115.9 181.0 L115.9 177.9 L116.2 175.6 L118.1 173.2 L119.8 171.9 L124.0 170.1 L129.8 169.4 L145.1 169.4 L145.9 169.1 L146.4 168.6 L146.6 167.9 L146.6 163.9 L146.2 162.9 L145.5 162.4 L129.2 162.2 L127.8 161.9 L125.4 161.8 L122.1 160.2 L120.0 158.4 L119.1 156.9 L118.4 154.8 L118.2 151.2 L119.1 148.6 L119.8 147.8 L122.2 145.2 L124.2 144.1 L126.6 143.1 L128.2 143.0 L131.4 142.2 L138.4 142.2 L141.9 143.0 L143.4 143.0 L145.6 143.9 L147.6 144.2 L151.2 145.9 L152.1 145.9 L152.8 145.2 L154.2 140.9 L154.1 139.8 L153.5 139.0 L149.0 137.1 L144.5 135.9 L142.0 135.8 L137.2 134.9 L131.6 134.9Z M3.9 136.4 L3.8 195.9 L4.4 196.8 L11.1 196.9 L11.8 196.6 L12.1 196.0 L12.1 157.0 L13.2 152.0 L15.5 148.0 L18.4 145.4 L20.8 144.0 L21.6 143.9 L23.2 143.1 L28.2 142.4 L29.6 142.4 L34.2 143.1 L38.4 145.1 L40.2 146.9 L41.4 148.4 L42.8 151.0 L43.6 153.8 L43.9 155.5 L43.9 195.8 L44.2 196.5 L45.2 196.9 L51.2 196.9 L51.9 196.6 L52.4 195.8 L52.2 158.4 L53.0 155.0 L53.1 153.2 L54.0 151.0 L56.1 147.4 L57.9 145.8 L60.8 144.1 L63.2 143.1 L68.2 142.4 L69.6 142.4 L74.4 143.1 L77.9 144.8 L81.8 148.4 L82.6 149.8 L83.8 152.5 L84.6 157.4 L84.5 195.8 L84.8 196.4 L85.6 196.9 L91.6 196.9 L92.8 196.4 L93.0 195.8 L93.0 156.0 L92.1 152.0 L92.0 150.2 L90.9 147.0 L88.6 143.0 L84.6 139.0 L81.2 137.0 L78.1 135.9 L75.1 135.5 L72.9 134.9 L67.4 135.0 L65.8 135.5 L62.5 136.0 L59.6 137.0 L57.5 138.1 L53.8 140.9 L51.1 144.1 L50.1 144.6 L49.2 143.9 L47.6 141.6 L46.2 140.2 L43.6 138.1 L41.5 137.0 L40.0 136.6 L38.5 135.9 L37.0 135.8 L34.1 135.0 L29.0 134.9 L23.2 136.0 L20.4 137.1 L17.4 138.9 L15.0 140.8 L12.8 143.5 L12.2 143.5 L11.9 143.0 L11.9 136.8 L11.5 136.0 L11.0 135.8 L4.8 135.8Z"/></svg>
+<small>A concept exhibition by Nysha Rana</small><small style="margin-top:-28px;opacity:.55">Photographs: Ashutosh Gupta (Unsplash); Cyanogenmod, Quang Nguyen Vinh, Saran Kuttichal, Stijn Dijkstra and Vishwanth (Pexels)</small>
+<div class="pat" aria-hidden="true"></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const H=[
+ {y:'1940s',c:'Jaipur',col:'#A83224',img:'jaipur',h:'The Haveli Courtyard',f:'Life arranged around open sky, in rooms that all faced inwards.',t:['The tulsi at the courtyard’s centre','Jharokhas that let light in, not eyes','Brass vessels polished every Friday','A swing that creaked in the evenings']},
+ {y:'1950s',c:'Kolkata',img:'kolkata',col:'#B8742B',h:'The Subdivided Rajbari',f:'A grand old house split between brothers, then cousins, its verandah shared by all.',t:['Cool red-oxide floors underfoot','The gramophone nobody was allowed to touch','Green shutters against the afternoon','Sunday fish from the bazaar']},
+ {y:'1960s',c:'Chennai',img:'chennai',col:'#39645D',h:'The Agraharam House',f:'A long, narrow home that began at the street, where every day began with a kolam.',t:['A fresh kolam at the threshold','The thinnai, a seat for every visitor','Filter coffee, poured from a height','The pooja shelf, lit at dusk']},
+ {y:'1970s',c:'Mumbai',col:'#A83224',img:'chawl',h:'The One-Room City',f:'One room: a bedroom at night, a living room by morning, a dining room by afternoon.',t:['The folding bed that was a sofa by day','Tiffin carriers stacked by the door','A transistor on the window ledge','Neighbours’ doors, always open']},
+ {y:'1980s',c:'Delhi',img:'delhi',col:'#B8742B',h:'The Government Quarter',f:'Identical blocks, very different lives, and summers that smelled of wet khus.',t:['The Godrej almirah and its one key','A desert cooler humming in the window','Doordarshan on Sunday mornings','The scooter parked in the hallway']},
+ {y:'2000s',c:'Guwahati',img:'guwahati',col:'#39645D',h:'The Ancestral Home',f:'Bamboo, lime plaster and a tin roof that turned every monsoon into music.',t:['Rain loud on the tin roof','A xorai waiting for guests','The gamosa drying on the line','Pickles sunning on the back step']}
+];
+const stops=$('#stops');
+stops.innerHTML=H.map((h,i)=>`<article class="stop" data-i="${i}" style="--c:${h.col}"><div class="m">${h.y}</div>
+<div class="win${h.img?' duo':''}">${h.img?`<img src="a/${h.img}.webp" alt="" loading="lazy">`:''}<div class="wp"></div></div>
+<h3>${h.h}</h3><p class="where">Mehsoos, ${h.c} · ${h.y}</p><p class="feel">${h.f}</p>
+<ul class="things">${h.t.map((t,k)=>`<li><b>${k+1}</b><span>${t}</span></li>`).join('')}</ul></article>`).join('');
+const clock=$('#clock'),yr=$('#yr'),ct=$('#ct'),rail=clock.querySelector('.rail');
+rail.insertAdjacentHTML('beforeend',H.map((_,i)=>`<span style="left:${i/(H.length-1)*100}%"></span>`).join(''));
+function setStop(i){const h=H[i];clock.style.setProperty('--c',h.col);clock.style.setProperty('--pr',i/(H.length-1)*100+'%');
+ if(yr.textContent!==h.y){yr.textContent=h.y;ct.textContent=h.c;yr.animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});}
+ rail.querySelectorAll('span').forEach((s,j)=>s.classList.toggle('on',j<=i));}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStop(+e.target.dataset.i);}),{rootMargin:'-45% 0px -45% 0px'});
+stops.querySelectorAll('.stop').forEach(s=>so.observe(s));setStop(0);
+
+const vid=$('#vid'),play=$('#play'),mute=$('#mute');
+const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vid.dataset.p)vid.play().catch(()=>{});else if(!e.isIntersecting)vid.pause();}),{threshold:.4});vo.observe(vid);
+play.onclick=()=>{if(vid.paused){vid.dataset.p='';vid.play();play.textContent='Pause';}else{vid.dataset.p='1';vid.pause();play.textContent='Play';}};
+mute.onclick=()=>{vid.muted=!vid.muted;mute.textContent=vid.muted?'Sound on':'Sound off';};
+
+const toast=$('#toast');
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('Mehsoos: Where Memory Lives\n12 February – 30 April 2027, open daily 11 AM – 8 PM\nThe Courtyard House, Kala Ghoda, Fort, Mumbai');toast.textContent='Copied. See you there.';}catch(e){toast.textContent='Couldn’t copy here, sorry.';}
+ toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2600);};
+
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+const gate=$('#top'),lf=$('#lf'),rf=$('#rf'),hp=$('#hp'),lv=$('#leaves'),sill=$('#sill'),fr=$('#fr'),nav=$('#nav'),gsv=$('#gsv'),pats=document.querySelectorAll('.pat,.wp');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sm=x=>x*x*(3-2*x),cl=x=>Math.min(1,Math.max(0,x));
+let ajar=still?0:.0;
+function frame(){const sy=scrollY;gsv.setAttribute('preserveAspectRatio',innerWidth>innerHeight?'xMidYMid meet':'xMidYMid slice');nav.classList.toggle('solid',sy>gate.offsetHeight-innerHeight-10);
+ const span=gate.offsetHeight-innerHeight;let p=cl(sy/span);if(still)p=p>.5?1:0;
+ const o=Math.max(ajar,sm(cl(p/.42))),w=sm(cl((p-.4)/.6));
+ const sx=1-o*.9;
+ lf.setAttribute('transform',`translate(37.5 0) scale(${sx} 1) skewY(${-o*6}) translate(-37.5 0)`);
+ rf.setAttribute('transform',`translate(62.5 0) scale(${sx} 1) skewY(${o*6}) translate(-62.5 0)`);
+ const s=1+w*11,t=`translate(50 60) scale(${s}) translate(-50 -60)`;
+ hp.setAttribute('transform',t);fr.setAttribute('transform',t);fr.style.opacity=Math.max(0,1-w*5);lv.setAttribute('transform',t);sill.setAttribute('transform',t);
+ gate.style.setProperty('--z',(1.25-w*.25).toFixed(3));gate.style.setProperty('--t',(1-cl(p/.12)).toFixed(2));gate.style.setProperty('--o',cl((p-.62)*3).toFixed(2));
+ pats.forEach(el=>el.style.setProperty('--px',(-sy*.25).toFixed(0)+'px'));}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();
+if(!still){const t0=performance.now();const ease=t=>{const k=cl((t-t0-600)/1600);ajar=sm(k)*.12;frame();if(k<1)requestAnimationFrame(ease);};requestAnimationFrame(ease);}
+for(const el of document.querySelectorAll('p,h1,h2,h3,dd,small,.things span,.big')){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode())if(n.nodeValue.trim())last=n;if(last&&/\S \S+\s*$/.test(last.nodeValue))last.nodeValue=last.nodeValue.replace(/ (\S+\s*)$/,'\u00a0$1');}
+}
+</script>
+</body>
+</html>
